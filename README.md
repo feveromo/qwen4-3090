@@ -95,6 +95,8 @@ only 15% reading prompts, since long sessions mostly reuse the cache instead of 
 For the [LocalMaxxing](https://www.localmaxxing.com) board I ran its standard prompts on ISTA's stock `IQ3_S` file. The
 board can only match files that are on Hugging Face, so the grafted file and the edit weren't used here. At 384K: **296.1
 tok/s** on reasoning-v1 and **325.6 tok/s** on code-v1, peak 20.6 GB (greedy, thinking off, 512 tokens, median of 3).
+Both runs are posted and verified on the board: [reasoning-v1](https://www.localmaxxing.com/runs/cmxmqzknp000cl6010it2jl8r),
+[code-v1](https://www.localmaxxing.com/runs/cmxmqzp4i000fl601tg01op99).
 Raw runs are in [`results/2026-12-13/localmaxxing/`](results/2026-12-13/localmaxxing/).
 
 ## Setup

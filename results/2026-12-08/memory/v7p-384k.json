@@ -1,0 +1,39 @@
+{
+ "env": {},
+ "ctx": 393216,
+ "peak_after_load": 19602,
+ "peak_after_request": 19666,
+ "timings": {
+  "cache_n": 0,
+  "prompt_n": 38,
+  "prompt_ms": 203.468,
+  "prompt_per_token_ms": 5.3544210526315785,
+  "prompt_per_second": 186.76155464249905,
+  "predicted_n": 256,
+  "predicted_ms": 988.146,
+  "predicted_per_token_ms": 3.875082352941176,
+  "predicted_per_second": 258.05903176251286,
+  "draft_n": 216,
+  "draft_n_accepted": 146
+ },
+ "log": [
+  "0.01.440.104 I llama_kv_cache:      CUDA0 KV buffer size =  4080.00 MiB",
+  "0.01.440.665 I llama_memory_recurrent:      CUDA0 RS buffer size =    73.54 MiB",
+  "0.01.440.672 I llama_memory_recurrent: size =   69.28 MiB (     1 cells,  40 layers,  1 seqs  2 rs_seq), R (f32):    8.44 MiB, S (f32):   60.00 MiB, P (f32):    0.84 MiB",
+  "0.01.440.672 I llama_memory_recurrent: rollback by replay: 1 state + 6 replay rows per cell (ubatches of <= 3 tokens), ring:    4.26 MiB",
+  "0.01.443.256 I llama_kv_cache:      CUDA0 KV buffer size =   270.00 MiB",
+  "0.01.466.997 I sched_reserve:      CUDA0 compute buffer size =   422.80 MiB",
+  "0.01.467.000 I sched_reserve:  CUDA_Host compute buffer size =    71.40 MiB",
+  "0.01.537.862 I llama_kv_cache:      CUDA0 KV buffer size =   216.00 MiB",
+  "0.01.537.972 I llama_memory_recurrent: size =    0.00 MiB (     1 cells,  40 layers,  1 seqs  0 rs_seq), R (f32):    0.00 MiB, S (f32):    0.00 MiB, P (f32):    0.00 MiB",
+  "0.01.541.117 I llama_kv_cache:      CUDA0 KV buffer size =    27.00 MiB",
+  "0.01.546.902 I sched_reserve:      CUDA0 compute buffer size =   201.76 MiB",
+  "0.01.546.904 I sched_reserve:  CUDA_Host compute buffer size =    27.16 MiB",
+  "0.01.735.941 I mtmd_context:      CUDA0 compute buffer size =   287.89 MiB",
+  "0.01.735.941 I mtmd_context:        CPU compute buffer size =    24.93 MiB",
+  "0.01.777.905 I sched_reserve:      CUDA0 compute buffer size =   201.76 MiB",
+  "0.01.777.906 I sched_reserve:  CUDA_Host compute buffer size =    27.16 MiB",
+  "0.05.177.632 I sched_reserve:      CUDA0 compute buffer size =   422.80 MiB",
+  "0.05.177.635 I sched_reserve:  CUDA_Host compute buffer size =    71.42 MiB"
+ ]
+}

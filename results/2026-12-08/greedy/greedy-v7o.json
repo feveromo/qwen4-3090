@@ -1,0 +1,121 @@
+{
+ "env": {},
+ "ctx": 65536,
+ "runs": [
+  {
+   "prompt": "Write a Python class LRUCache with get and put in O(1), using an OrderedDict. Include type hints.",
+   "reasoning": "The user wants an LRU cache class with get and put in O(1), using OrderedDict, with type hints. Let me write clean, well-documented code.\n\nKey points:\n- `OrderedDict` with `move_to_end` and `popitem(last=False)`.\n- Type hints: `from typing import Optional` or use modern `| None` syntax (Python 3.10+). I'll use `Optional` for broader compatibility, or mention modern syntax. Let me use modern syntax but note compatibility. Actually, safest: use `Optional[int]` from typing which works everywhere. Or use `Hashable`/`Any` for generic values.\n\nLet me write a generic version with `Generic[KT, VT]`? That might be nice but adds complexity. I'll provide a straightforward version with `Hashable` keys and `Any` values, plus mention a generic variant.\n\nLet me write:\n\n```python\nfrom collections import OrderedDict\nfrom typing import Any, Hashable, Optional\n\n\nclass LRUCache:\n    \"\"\"Least-recently-used cache with O(1) get and put.\n\n    Backed by ``collections.OrderedDict``:\n      * ``move_to_end(key)``  -> mark as most recently used\n      * ``popitem(last=False)`` -> evict the least recently used entry\n    \"\"\"\n\n    __slots__ = (\"_capacity\", \"_data\")\n\n    def __init__(self, capacity: int) -> None:\n        if capacity <= 0:\n            raise ValueError(\"capacity must be a positive integer\")\n        self._capacity = capacity\n        self._data: \"OrderedDict[Hashable, Any]\" = OrderedDict()\n\n    def get(self, key: Hashable) -> Optional[Any]:\n        if key not in self._data:\n            return None\n        self._data.move_to_end(key)\n        return self._data[key]\n\n    def put(self, key: Hashable, value: Any) -> None:\n        if key in self._data:\n            self._data[key] = value\n            self._data.move_to_end(key)\n            return\n        self._data[key] = value\n        if len(self._data) > self._capacity:\n            self._data.popitem(last=False)\n```\n\nNote: `get` returning None is ambiguous if None is a valid value. Could add a `default` parameter or a `contains` method. I'll mention that.\n\nAlso add `__len__`, `__contains__`, `keys()` maybe. Keep it focused but useful.\n\nComplexity explanation: dict lookup O(1) average, move_to_end O(1), popitem O(1).\n\nAlso mention a generic version. Let me include a short generic variant as an optional extra.\n\nI'll also add a small demo/test.\n\nLet me be careful about `move_to_end` \u2014 it's O(1). Yes.\n\nOne subtlety: `self._data[key]` after `move",
+   "content": "",
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 47,
+    "prompt_ms": 246.106,
+    "prompt_per_token_ms": 5.236297872340425,
+    "prompt_per_second": 190.974620691897,
+    "predicted_n": 640,
+    "predicted_ms": 2151.187,
+    "predicted_per_token_ms": 3.3664898278560247,
+    "predicted_per_second": 297.045305684722,
+    "draft_n": 509,
+    "draft_n_accepted": 384
+   },
+   "wall": 2.3987700939178467
+  },
+  {
+   "prompt": "Write a C function that reverses a singly linked list in place and a small main() that tests it.",
+   "reasoning": "The user wants a C function that reverses a singly linked list in place, plus a small main() to test it. Let me write clean, correct code with explanation.\n\nI'll write:\n\n```c\n#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct Node {\n    int value;\n    struct Node *next;\n} Node;\n\nNode *reverse_list(Node *head) {\n    Node *prev = NULL;\n    Node *curr = head;\n    while (curr != NULL) {\n        Node *next = curr->next;  /* remember the rest of the list */\n        curr->next = prev;        /* reverse the pointer */\n        prev = curr;              /* advance prev */\n        curr = next;              /* advance curr */\n    }\n    return prev;                  /* prev is the new head */\n}\n```\n\nThen helper functions: push_front / prepend, print list, free list, and main that builds a list, prints it, reverses, prints again, frees.\n\nAlso mention edge cases: empty list, single node \u2014 handled naturally.\n\nMaybe also mention iterative vs recursive. Keep it focused. Let me write the code with a build/run note.\n\nI'll include a test with NULL and single-element list too, to demonstrate robustness.\n\nLet me write it out.\n\n```c\n#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct Node {\n    int value;\n    struct Node *next;\n} Node;\n\n/* Reverse a singly linked list in place. Returns the new head. */\nNode *reverse_list(Node *head)\n{\n    Node *prev = NULL;\n    while (head != NULL) {\n        Node *next = head->next;   /* 1. save the remainder */\n        head->next = prev;         /* 2. flip this node's pointer */\n        prev = head;               /* 3. prev becomes the new head-so-far */\n        head = next;               /* 4. move on */\n    }\n    return prev;\n}\n\n/* --- test helpers --- */\n\n/* Prepend a new node holding value (O(1)). */\nstatic Node *prepend(Node *head, int value)\n{\n    Node *n = malloc(sizeof *n);\n    if (!n) { fprintf(stderr, \"out of memory\\n\"); exit(EXIT_FAILURE); }\n    n->value = value;\n    n->next = head;\n    return n;\n}\n\nstatic void print_list(const Node *head)\n{\n    for (const Node *p = head; p; p = p->next)\n        printf(\"%d%s\", p->value, p->next ? \" -> \" : \"\\n\");\n    if (!head) printf(\"(empty)\\n\");\n}\n\nstatic void free_list(Node *head)\n{\n    while (head) {\n        Node *next = head->next;\n        free(head);\n        head",
+   "content": "",
+   "timings": {
+    "cache_n": 14,
+    "prompt_n": 31,
+    "prompt_ms": 64.991,
+    "prompt_per_token_ms": 2.096483870967742,
+    "prompt_per_second": 476.989121570679,
+    "predicted_n": 640,
+    "predicted_ms": 2112.408,
+    "predicted_per_token_ms": 3.305802816901408,
+    "predicted_per_second": 302.4983809945806,
+    "draft_n": 506,
+    "draft_n_accepted": 385
+   },
+   "wall": 2.178635835647583
+  },
+  {
+   "prompt": "Refactor this JavaScript to async/await:\nfunction load(u, cb){ fetch(u).then(r=>r.json()).then(j=>cb(null,j)).catch(e=>cb(e)); }",
+   "reasoning": "The user wants me to refactor a callback-based fetch wrapper into async/await. Let me think about what's actually going on and what the best answer is.\n\nOriginal:\n```js\nfunction load(u, cb){ fetch(u).then(r=>r.json()).then(j=>cb(null,j)).catch(e=>cb(e)); }\n```\n\nThis is a Node-style callback function: `cb(error, result)`. The async/await equivalent is just making it return a promise (async function), since async/await replaces the callback plumbing.\n\nKey considerations:\n1. The direct translation: an async function that returns the JSON, and callers use try/catch.\n2. If they need to keep the callback API (e.g., existing callers), they could keep the callback but use async internally \u2014 but that's usually pointless.\n3. Important gotcha: `r.json()` doesn't check `r.ok`, so 404/500 responses silently parse error bodies. Worth mentioning as an improvement.\n4. Also `cb(null, j)` \u2014 if the callback throws, the original `.catch` would swallow it... actually no: `.then(j=>cb(null,j)).catch(e=>cb(e))` \u2014 if cb throws, the catch calls cb(e) again, potentially double-calling. That's a subtle bug worth noting.\n\nLet me write the answer:\n\nPrimary refactor:\n\n```js\nasync function load(u) {\n  const r = await fetch(u);\n  if (!r.ok) throw new Error(`Request failed: ${r.status} ${r.statusText}`);\n  return r.json();\n}\n```\n\nUsage:\n```js\ntry {\n  const data = await load('/api/thing');\n  console.log(data);\n} catch (e) {\n  console.error(e);\n}\n```\n\nIf they must keep the callback signature (drop-in replacement for existing callers):\n\n```js\nasync function load(u, cb) {\n  try {\n    cb(null, await loadJson(u));\n  } catch (e) {\n    cb(e);\n  }\n}\n```\n\nBut note: with async, the callback is invoked asynchronously anyway; and the double-call bug is fixed.\n\nAlso mention: if they want to keep both, return the promise and allow optional callback.\n\nI should keep it concise but useful. Include the note about `r.ok` and the double-callback bug. Maybe also mention AbortSignal / timeout as optional. Keep it focused \u2014 don't over-engineer.\n\nFormat: short code blocks with brief explanations. Not too long.",
+   "content": "## Direct translation\n\nThe callback plumbing disappears entirely \u2014 an `async` function already returns a promise, so callers use `try`/`catch`:\n\n```js\nasync function load(u) {\n  const r = await fetch(u);\n  if (!r.ok) throw new Error(`Request failed: ${r.status} ${r.statusText}`);\n  return r.json();\n}\n```\n\nUsage:\n\n```js\ntry {\n",
+   "timings": {
+    "cache_n": 14,
+    "prompt_n": 48,
+    "prompt_ms": 72.653,
+    "prompt_per_token_ms": 1.5136041666666669,
+    "prompt_per_second": 660.6747140517252,
+    "predicted_n": 640,
+    "predicted_ms": 2231.19,
+    "predicted_per_token_ms": 3.4916901408450705,
+    "predicted_per_second": 286.3942559799927,
+    "draft_n": 535,
+    "draft_n_accepted": 371
+   },
+   "wall": 2.305074691772461
+  },
+  {
+   "prompt": "Explain in three paragraphs why the sky is blue, for a curious twelve-year-old.",
+   "reasoning": "The user wants a three-paragraph explanation of why the sky is blue, pitched at a curious 12-year-old. I should be accurate and engaging. Key physics: sunlight is white (all colors), it hits the atmosphere, air molecules scatter light, Rayleigh scattering \u2014 scattering efficiency goes as 1/\u03bb\u2074, so blue/violet scatters much more than red. Why not violet? Human eyes are less sensitive to violet, and there's less violet in sunlight, plus our eyes' cone response mixes to give perceived blue. Also mention sunsets: long path length means blue is scattered out, leaving red/orange. Keep it fun, use analogies, three paragraphs.\n\nLet me write it well \u2014 engaging, accurate, age-appropriate. Avoid being condescending. Maybe include a small experiment idea (water glass with milk, or the fact that scattering is why we can see sunsets).\n\nThree paragraphs, each substantive.",
+   "content": "**Sunlight looks white, but it's really a mix of all the colors.** If you've ever seen a prism or a rainbow, you know that white light is secretly a blend of red, orange, yellow, green, blue, and violet, all mixed together. When that sunlight travels down toward you, it has to pass through many miles of air \u2014 and air isn't empty. It's packed with tiny molecules of nitrogen and oxygen, plus a few bits of dust. Those molecules are so small that they get in the way of light like speed bumps, and they scatter the light in all directions. That scattered light bounces around the sky and enters your eyes from every direction, which is why the whole sky glows instead of just the spot where the Sun is.\n\n**Here's the trick: air molecules scatter some colors much better than others.** The scattering strength depends strongly on wavelength \u2014 shorter, bluer waves get bounced around roughly ten times more effectively than longer, redder waves. This is called Rayleigh scattering, named after the 19th-century physicist who figured it out. So when sunlight hits the atmosphere, the blue part gets sprayed everywhere while most of the red and yellow keeps traveling straight down. The result is that when you look at any part of the sky that isn't the Sun, what reaches your eyes is mostly that scattered blue light. You can actually test this: fill a clear glass with water and stir in a drop or two of milk. Shine a bright light through it and look at the side \u2014 you'll see a bluish glow, and the light that makes it through looks orangey, just like the real sky and a real sunset.\n\n**You might wonder: violet scatters even more than blue, so shouldn't the sky look purple?** Two reasons it doesn't. First, sunlight contains less violet than blue to begin with, and a lot of it is absorbed high in the atmosphere. Second \u2014 and this is the fun part \u2014 the sky's color depends on *your eyes*, not just the physics. The tiny light sensors in your retina have three types of color receptors, and you're much more sensitive to blue than to violet. Violet light plus a",
+   "timings": {
+    "cache_n": 14,
+    "prompt_n": 27,
+    "prompt_ms": 60.649,
+    "prompt_per_token_ms": 2.246259259259259,
+    "prompt_per_second": 445.18458672030863,
+    "predicted_n": 640,
+    "predicted_ms": 2698.774,
+    "predicted_per_token_ms": 4.223433489827856,
+    "predicted_per_second": 236.77417968307094,
+    "draft_n": 650,
+    "draft_n_accepted": 313
+   },
+   "wall": 2.7606003284454346
+  },
+  {
+   "prompt": "Write a short story (about 250 words) about a lighthouse keeper who finds a message in a bottle.",
+   "reasoning": "The user wants a short story, about 250 words, about a lighthouse keeper who finds a message in a bottle. Let me write something evocative, with emotional resonance. Aim for ~250 words.\n\nLet me craft it carefully \u2014 literary, concise, with a twist or emotional payoff.\n\nIdea: A lighthouse keeper, isolated, decades of solitude. Finds a bottle. The message inside... could be from himself, years ago, thrown into the sea. Or a message that answers his own loneliness. Or the message is a lighthouse keeper's own note he wrote as a boy.\n\nLet me do: Elias, keeper for 31 years, decommissioned lighthouse. Finds bottle. Message: coordinates and \"If you find this, someone is looking for you.\" Or a note from a woman who promised to wait.\n\nBetter twist: The message is written in his own handwriting \u2014 a note he wrote at nineteen and threw into the sea, forgotten. And it says \"You will not always be alone.\" That's poignant.\n\nLet me write it well, tight prose, ~250 words.\n\nDraft:\n\nThe bottle came ashore at low tide, wedged in the kelp below the seawall...\n\nLet me write.\n\nWord count target ~250. I'll aim 240-270.",
+   "content": "**The Bottle**\n\nElias had kept the Harrow Point light for thirty-one years, and in all that time the sea had sent him nothing but wreckage: a crate of rotten apples, a drowned gull, once a human hand.\n\nThe bottle came on a Tuesday, wedged in the kelp below the seawall. Green glass, sand-scarred, corked with wax. He cracked it with a butter knife and drew out a paper folded into a tight square.\n\nThe handwriting was his own.\n\nHe knew it the way he knew the sound of his own footsteps on the spiral stair \u2014 the way the *t* crossed carelessly, the way he always left a gap before a comma. He had not seen it in fifty years.\n\n*If you find this, you have not drowned,* it said. *If you find this, you are still here. That counts for something. I am throwing this out so that someone will find it, and if someone finds it, then I was not talking to myself. Elias, 1974.*\n\nHe sat on the wet stones a long time, the wind pulling at his collar.\n\nHe remembered the night he'd written it: his mother's funeral, the ferry he hadn't taken, the bottle he'd filled with sand and corked and hurled into the dark, certain the ocean would keep it forever and give it back.\n\nHe had forgotten he'd thrown it. That was the thing that undid him \u2014 not that the sea had returned his message, but that it had taken so long, and had bothered at all, and had bothered *for him*.\n\nElias folded the paper back into its square. He put it in his coat",
+   "timings": {
+    "cache_n": 14,
+    "prompt_n": 34,
+    "prompt_ms": 66.202,
+    "prompt_per_token_ms": 1.9471176470588234,
+    "prompt_per_second": 513.5796501616265,
+    "predicted_n": 640,
+    "predicted_ms": 2665.244,
+    "predicted_per_token_ms": 4.170960876369327,
+    "predicted_per_second": 239.75290817651216,
+    "draft_n": 646,
+    "draft_n_accepted": 316
+   },
+   "wall": 2.732701301574707
+  },
+  {
+   "prompt": "Summarize the main causes of the French Revolution in a bulleted list with one sentence per bullet.",
+   "reasoning": "The user wants a bulleted list summarizing the main causes of the French Revolution, one sentence per bullet. Straightforward. Let me produce accurate, concise bullets.\n\nMain causes:\n1. Social inequality / Ancien R\u00e9gime estate structure \u2014 First and Second Estates exempt from most taxes, Third Estate (98%) bore the burden.\n2. Financial crisis from state bankruptcy \u2014 costly wars, especially American Revolutionary War, plus regressive tax system and tax farming, court spending at Versailles.\n3. Debt servicing consumed much of budget; 1788 harvest failure and bad weather.\n4. Food shortages and bread prices \u2014 1788 crop failure, harsh winter of 1788-89, bread was staple; urban workers spent much of wages on bread.\n5. Enlightenment ideas \u2014 Rousseau, Voltaire, Montesquieu, encyclop\u00e9die challenged absolute monarchy and divine right, spread ideas of rights, social contract, popular sovereignty.\n6. Success of American Revolution \u2014 provided example of successful revolt and Enlightenment principles in practice; French involvement worsened finances.\n7. Inability of monarchy to reform \u2014 resisted by nobility and parlements; failed attempts (Calonne, Necker); need for assembly of notables 1787.\n8. Political structure \u2014 absentee monarchy, weak administration, no representative institutions that mattered, division among elites.\n9. Feudal obligations/ seigneurial dues resurging in 1788 (\"great fear,\" seigneurial revival).\n10. Trigger: calling Estates-General in 1789 and the question of voting by head vs by order.\n\nI'll keep to maybe 8-10 bullets, one sentence each. Format: bulleted list. Keep it clean.",
+   "content": "**Main causes of the French Revolution (1789)**\n\n- **Social inequality:** France's Ancien R\u00e9gime divided society into clergy, nobility, and commoners, with the roughly 98% Third Estate bearing most taxes while the privileged estates enjoyed exemptions and legal advantages.\n- **State bankruptcy:** Decades of war\u2014especially costly French intervention in the American Revolution\u2014left the treasury empty and debt servicing consuming a huge share of royal revenue.\n- **An unfair tax system:** Because the wealthy and powerful largely escaped taxation, the burden fell on peasants and the urban poor, who also owed feudal dues, church tithes, and royal taxes.\n- **Food shortages and bread prices:** Crop failures in 1787\u20131788 and a brutal winter drove grain and bread prices up sharply, and bread was the staple food for most urban and rural households.\n- **Enlightenment ideas:** Writers such as Voltaire, Rousseau, Montesquieu, and the *Encyclop\u00e9die* circulated critiques of absolute monarchy, divine right, and hereditary privilege, promoting concepts of rights and popular sovereignty.\n- **The American Revolution as example:** French victory over Britain in 1783 showed that Enlightenment principles could be put into practice, inspiring French reformers and revolution",
+   "timings": {
+    "cache_n": 14,
+    "prompt_n": 30,
+    "prompt_ms": 65.278,
+    "prompt_per_token_ms": 2.1759333333333335,
+    "prompt_per_second": 459.5729035816048,
+    "predicted_n": 640,
+    "predicted_ms": 2807.74,
+    "predicted_per_token_ms": 4.3939593114241,
+    "predicted_per_second": 227.58517526551606,
+    "draft_n": 678,
+    "draft_n_accepted": 299
+   },
+   "wall": 2.8742358684539795
+  }
+ ],
+ "peak": 15796
+}

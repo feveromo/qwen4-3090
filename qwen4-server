@@ -1,0 +1,73 @@
+#!/usr/bin/env bash
+# Qwen4-35B-A3B on one RTX 3090: ISTA-DASLab's GSQ-RCO IQ3_S with Unsloth's UD-IQ4_XS routed experts in layers 0-4 and
+# 22 (scripts/graft.py), sergiogmn's Cyber refusal edit applied at run time (shards/), MTP + n-gram drafting, image
+# input, up to 384K context, on runtime qwen4-3090-20261213 (patches/runtime-qwen4-3090-20261213.patch).
+# These are the flags of the author's daily setup on 2026-12-13; README.md explains each choice.
+#
+# Paths and switches (override in the environment or in the systemd unit):
+#   LLAMA        the patched llama.cpp checkout (build-cuda/bin/llama-server inside it)
+#   MODELS       folder with the model files (README.md, "Get the model files")
+#   SHARD=       empty: no refusal edit (stock model)
+#   MMPROJ=      empty: no image input
+#   NGRAM=       empty: no n-gram copy drafting (the recipe's speed benches run this way)
+#   CACHE_RAM    host prompt cache in MiB (default 8192; 0 for the benches)
+#   CTX          fixed --ctx-size instead of the choice from free VRAM
+#   SERVER, MODEL  the server binary and the model file, if not in LLAMA and MODELS
+set -euo pipefail
+here=$(dirname "$(readlink -f "$0")")
+LLAMA=${LLAMA:-$HOME/Dev/llama.cpp-qwen4-3090}
+MODELS=${MODELS:-$HOME/Models/qwen4-35b-a3b}
+SERVER=${SERVER:-$LLAMA/build-cuda/bin/llama-server}
+MODEL=${MODEL:-$MODELS/Qwen4-35B-A3B-GSQ-graft-iq3s-e6-00001-of-00002.gguf}
+SHARD=${SHARD-$here/shards/Qwen4-35B-A3B-out-ablate-Cyber-F32.gguf}
+MMPROJ=${MMPROJ-$MODELS/mmproj-BF16.gguf}
+NGRAM=${NGRAM-on}
+CACHE_RAM=${CACHE_RAM:-8192}
+DRAFT_VOCAB=${DRAFT_VOCAB:-$here/draft-vocab-generic.txt}
+HOST=${HOST:-127.0.0.1}
+PORT=${PORT:-8080}
+[[ -x "$SERVER" && -r "$MODEL" ]] || { echo "qwen4-server: missing $SERVER or $MODEL" >&2; exit 1; }
+
+# Context from free VRAM at start: the largest tier whose measured peak (these flags, MiB, 2026-12-13) + 350 MiB margin
+# fits; between two tiers, the context on the straight line between them in 8K steps (the peak grows linearly with
+# context). A busy desktop then can't push the server into a mid-request out-of-memory.
+TIERS=(393216:22236 196608:19708 131072:18910 65536:18128)
+if [[ -z "${CTX:-}" ]]; then
+  free_mib=$(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits 2>/dev/null | head -1 | tr -d ' ') || free_mib=
+  CTX=131072
+  if [[ "$free_mib" =~ ^[0-9]+$ ]]; then
+    avail=$(( free_mib - 350 )) prev_ctx='' prev_peak=''
+    for tier in "${TIERS[@]}"; do
+      ctx=${tier%%:*} peak=${tier##*:}
+      CTX=$ctx
+      (( avail >= peak )) || { prev_ctx=$ctx prev_peak=$peak; continue; }
+      if [[ -n $prev_ctx ]]; then
+        CTX=$(( (ctx + (avail - peak) * (prev_ctx - ctx) / (prev_peak - peak)) / 8192 * 8192 ))
+      fi
+      break
+    done
+  fi
+  echo "qwen4-server: ${free_mib:-?} MiB free on the GPU -> --ctx-size $CTX" >&2
+fi
+
+extra=()
+[[ -n "$SHARD" ]] && extra+=(--shard "$SHARD")
+[[ -n "$MMPROJ" ]] && extra+=(--mmproj "$MMPROJ" --mmproj-offload-compute)
+spec=draft-mtp
+[[ -n "$NGRAM" ]] && { spec=draft-mtp,ngram-mod; extra+=(--spec-ngram-mod-n-match 24 --spec-ngram-mod-n-min 16 --spec-ngram-mod-n-max 64); }
+
+# Full offload, never a silent fallback to unified memory or CPU layers. File 2 of the model (the 11.5 GB n-gram table)
+# stays memory-mapped in host RAM (--lazy-mode on).
+exec env -u GGML_CUDA_ENABLE_UNIFIED_MEMORY LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-/usr/local/cuda-13.1/lib64}" "$SERVER" \
+  --model "$MODEL" --alias qwen4-35b-a3b-gsq-e6-cyber \
+  --host "$HOST" --port "$PORT" ${API_KEY:+--api-key "$API_KEY"} \
+  --ctx-size "$CTX" --n-gpu-layers all --fit off --no-context-shift --flash-attn on \
+  --cache-type-k q8_0 --cache-type-v q8_0 --cache-type-k-idx q4_0 \
+  --batch-size 2048 --ubatch-size 2048 --threads 8 --threads-batch 8 --parallel 1 \
+  --cache-ram "$CACHE_RAM" --ctx-checkpoints 8 --slots --metrics --n-predict 98304 \
+  --jinja --reasoning on --reasoning-effort xhigh --reasoning-budget -1 --reasoning-preserve \
+  --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0 --presence-penalty 0.0 --repeat-penalty 1.0 \
+  --lazy-mode on "${extra[@]}" \
+  --spec-type "$spec" --spec-draft-n-max 2 --spec-draft-n-ubatch 512 --spec-draft-sampling probabilistic \
+  --spec-draft-type-k q4_0 --spec-draft-type-v q4_0 \
+  --spec-draft-vocab "$DRAFT_VOCAB" --spec-draft-vocab-n 16384

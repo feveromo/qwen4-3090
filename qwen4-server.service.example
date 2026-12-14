@@ -1,0 +1,25 @@
+# ~/.config/systemd/user/qwen4-server.service, then: systemctl --user daemon-reload && systemctl --user enable --now qwen4-server
+# Set LLAMA and MODELS to your paths (see qwen4-server).
+[Unit]
+Description=Qwen4-35B-A3B GSQ-RCO IQ3_S + UD-IQ4_XS experts (E6) + MTP, up to 384K, llama.cpp runtime qwen4-3090-20261213 (RTX 3090)
+After=graphical-session.target
+StartLimitIntervalSec=300
+StartLimitBurst=2
+
+[Service]
+Type=simple
+Environment=LLAMA=%h/Dev/llama.cpp-qwen4-3090
+Environment=MODELS=%h/Models/qwen4-35b-a3b
+Environment=LD_LIBRARY_PATH=/usr/local/cuda-13.1/lib64
+WorkingDirectory=%h
+ExecStart=%h/Dev/qwen4-3090/qwen4-server
+Restart=on-failure
+# A manual kill -9 (btop, System Monitor) must stick; real crashes still restart.
+RestartPreventExitStatus=SIGKILL
+RestartSec=2
+TimeoutStartSec=420
+TimeoutStopSec=30
+KillSignal=SIGINT
+
+[Install]
+WantedBy=default.target

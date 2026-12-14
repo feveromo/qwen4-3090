@@ -1,0 +1,347 @@
+{
+ "profile": "qwen4u-mtp",
+ "model": "$HOME/Models/qwen4-35b-a3b-unsloth/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+ "model_sha256": "513d029c8c267ee07c9d6742dd9958629bb73d4046604524ce3a6734b813120c",
+ "max_tokens": 512,
+ "prompts": {
+  "reasoning-v1": {
+   "sha256": "9000edaadb16fc77ab78b39917245a03d4d7585c3ba770cb045a47a0e0683445",
+   "runs": [
+    {
+     "warmup": true,
+     "nonce": "f297803c327b484599a216630c743614",
+     "prompt_content": "[LocalMaxxing cache-bust nonce: f297803c327b484599a216630c743614]\nYou are helping a small robotics club plan a weekend build. Work through each part carefully and show your reasoning.\n\n1. The club has 7 members and a budget of 412 dollars. A motor driver costs 18.50, a microcontroller 23.75, and each member wants one of each plus a shared 3D-printer spool at 27.90. After buying everything, they split the remainder evenly on batteries priced at 6.35 each. How many batteries can they buy in total, and how much money is left over?\n\n2. Two members disagree about wheel size. Alice says a larger wheel gives more torque at the ground; Ben says it gives more speed. Explain who is right, what tradeoff is actually involved, and how gear ratio changes the answer.\n\n3. Write a short, plain-English procedure (six to nine steps) for safely testing a new motor circuit for the first time, including what to check before applying power.\n\n4. Finally, propose one creative feature for the robot that would be unusual for a club project, and give two concrete risks with how you would mitigate each.\n\nAnswer all four parts in order with clear headings.",
+     "finish_reason": "length",
+     "reasoning_chars": 0,
+     "output": "# Part 1: Budget Calculation\n\n**Step-by-step breakdown:**\n\n**Costs per member:**\n- Motor driver: $18.50\n- Microcontroller: $23.75\n- Subtotal per member: $42.25\n\n**Total for 7 members:**\n- 7 × $42.25 = $295.75\n\n**Shared spool:**\n- $27.90\n\n**Total spending before remainder:**\n- $295.75 + $27.90 = $323.65\n\n**Remainder from budget:**\n- $412.00 − $323.65 = $88.35\n\n**Batteries at $6.35 each:**\n- $88.35 ÷ $6.35 = 13.91... → **13 batteries**\n- Cost of 13 batteries: 13 × $6.35 = $82.55\n\n**Money left over:**\n- $88.35 − $82.55 = **$5.80**\n\n**Answer: 13 batteries total, with $5.80 remaining.**\n\n---\n\n# Part 2: Wheel Size — Torque vs. Speed\n\n**Who is right?** Ben is closer to correct, but both are partially wrong depending on framing.\n\n**The physics:**\n\n- **Larger wheels give more speed** (Ben is right about this). For a given motor RPM, a larger wheel covers more ground per revolution. Speed = RPM × circumference, so bigger circumference = higher top speed.\n\n- **Larger wheels give *less* torque at the ground** (Alice is wrong). Torque at the contact patch = motor torque ÷ wheel radius. A larger radius means the same motor torque produces less force at the ground. Think of it as a longer lever arm working *against* you.\n\n**The tradeoff:**\nLarger wheels → higher top speed, lower acceleration and climbing ability. Smaller wheels → lower top speed, better acceleration and climbing.\n\n**How gear ratio changes the answer:**\nA gear ratio multiplies motor torque before it reaches the wheel. If you increase the gear ratio (e.g., from 1:1 to 3:1), you triple the torque delivered to the axle —",
+     "output_sha256": "5afed56caa97f4efca63eddc5065b1f5d9ecdd53edf44f5e39ba474a3fddaf60",
+     "timings": {
+      "cache_n": 0,
+      "prompt_n": 320,
+      "prompt_ms": 337.414,
+      "prompt_per_token_ms": 1.05441875,
+      "prompt_per_second": 948.3898119224455,
+      "predicted_n": 512,
+      "predicted_ms": 1876.493,
+      "predicted_per_token_ms": 3.672197651663405,
+      "predicted_per_second": 272.3164967841607,
+      "draft_n": 438,
+      "draft_n_accepted": 291
+     },
+     "usage": {
+      "completion_tokens": 512,
+      "prompt_tokens": 320,
+      "total_tokens": 832,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      }
+     }
+    },
+    {
+     "warmup": false,
+     "nonce": "711525a709ac46009e26f5e411566694",
+     "prompt_content": "[LocalMaxxing cache-bust nonce: 711525a709ac46009e26f5e411566694]\nYou are helping a small robotics club plan a weekend build. Work through each part carefully and show your reasoning.\n\n1. The club has 7 members and a budget of 412 dollars. A motor driver costs 18.50, a microcontroller 23.75, and each member wants one of each plus a shared 3D-printer spool at 27.90. After buying everything, they split the remainder evenly on batteries priced at 6.35 each. How many batteries can they buy in total, and how much money is left over?\n\n2. Two members disagree about wheel size. Alice says a larger wheel gives more torque at the ground; Ben says it gives more speed. Explain who is right, what tradeoff is actually involved, and how gear ratio changes the answer.\n\n3. Write a short, plain-English procedure (six to nine steps) for safely testing a new motor circuit for the first time, including what to check before applying power.\n\n4. Finally, propose one creative feature for the robot that would be unusual for a club project, and give two concrete risks with how you would mitigate each.\n\nAnswer all four parts in order with clear headings.",
+     "finish_reason": "length",
+     "reasoning_chars": 0,
+     "output": "# Part 1: Budget Calculation\n\n**Step-by-step breakdown:**\n\n**Purchases:**\n- Motor drivers: 7 × $18.50 = $129.50\n- Microcontrollers: 7 × $23.75 = $166.25\n- 3D-printer spool (shared): $27.90\n\n**Total spent:** $129.50 + $166.25 + $27.90 = **$323.65**\n\n**Remaining budget:** $412.00 − $323.65 = **$88.35**\n\n**Split evenly among 7 members:** $88.35 ÷ 7 = $12.6214... per member\n\nEach member's share is $12.62 (rounded down to the nearest cent for purchasing purposes).\n\n**Batteries at $6.35 each:**\n- Per member: $12.62 ÷ $6.35 = 1 battery each (costing $6.35), with $6.27 left per person.\n- Total batteries: 7 × 1 = **7 batteries**\n- Total spent on batteries: 7 × $6.35 = $44.45\n\n**Final leftover:** $88.35 − $44.45 = **$43.90**\n\n**Answer: 7 batteries total, $43.90 remaining.**\n\n---\n\n# Part 2: Wheel Size — Torque vs. Speed\n\n**Who is right?** Ben is correct that a larger wheel gives more *speed* (ground velocity per motor revolution). Alice is incorrect about torque — a larger wheel actually *reduces* torque at the ground contact patch.\n\n**The physics:**\n- Torque at the ground = Motor torque ÷ wheel radius. A larger radius divides the same torque over a longer lever arm, so the *force* pushing the robot forward decreases.\n- Speed at the ground = Motor RPM × wheel circumference. A larger wheel covers more distance per revolution, so the robot moves faster.\n\n**The tradeoff:** Larger wheels → faster top speed but less pushing power (worse acceleration and hill-climbing). Smaller wheels → more torque/force at the ground but lower top speed",
+     "output_sha256": "5cff57ffecdf0b47ad9d94aba0a1c2b0c80325ac2d7ca04de73ee1a364776f44",
+     "timings": {
+      "cache_n": 13,
+      "prompt_n": 307,
+      "prompt_ms": 145.896,
+      "prompt_per_token_ms": 0.47523127035830615,
+      "prompt_per_second": 2104.2386357405276,
+      "predicted_n": 512,
+      "predicted_ms": 1858.985,
+      "predicted_per_token_ms": 3.6379354207436396,
+      "predicted_per_second": 274.8811851628712,
+      "draft_n": 437,
+      "draft_n_accepted": 292
+     },
+     "usage": {
+      "completion_tokens": 512,
+      "prompt_tokens": 320,
+      "total_tokens": 832,
+      "prompt_tokens_details": {
+       "cached_tokens": 13
+      }
+     }
+    },
+    {
+     "warmup": false,
+     "nonce": "7cdf291cf6e24bb5a142f01f83264e90",
+     "prompt_content": "[LocalMaxxing cache-bust nonce: 7cdf291cf6e24bb5a142f01f83264e90]\nYou are helping a small robotics club plan a weekend build. Work through each part carefully and show your reasoning.\n\n1. The club has 7 members and a budget of 412 dollars. A motor driver costs 18.50, a microcontroller 23.75, and each member wants one of each plus a shared 3D-printer spool at 27.90. After buying everything, they split the remainder evenly on batteries priced at 6.35 each. How many batteries can they buy in total, and how much money is left over?\n\n2. Two members disagree about wheel size. Alice says a larger wheel gives more torque at the ground; Ben says it gives more speed. Explain who is right, what tradeoff is actually involved, and how gear ratio changes the answer.\n\n3. Write a short, plain-English procedure (six to nine steps) for safely testing a new motor circuit for the first time, including what to check before applying power.\n\n4. Finally, propose one creative feature for the robot that would be unusual for a club project, and give two concrete risks with how you would mitigate each.\n\nAnswer all four parts in order with clear headings.",
+     "finish_reason": "length",
+     "reasoning_chars": 0,
+     "output": "# Part 1: Budget Calculation\n\n**Step-by-step breakdown:**\n\n**Purchases:**\n- Motor drivers: 7 × $18.50 = $129.50\n- Microcontrollers: 7 × $23.75 = $166.25\n- Shared 3D-printer spool: $27.90\n\n**Total spent:** $129.50 + $166.25 + $27.90 = **$323.65**\n\n**Remaining budget:** $412.00 − $323.65 = **$88.35**\n\n**Split evenly among 7 members:** $88.35 ÷ 7 = $12.6214… per member\n\nEach member's share buys batteries at $6.35 each:\n- $12.6214 ÷ $6.35 = 1.987… → **1 battery per member** (can't buy a fraction)\n\n**Total batteries purchased:** 7 × 1 = **7 batteries**\n**Cost of batteries:** 7 × $6.35 = $44.45\n\n**Money left over:** $88.35 − $44.45 = **$43.90**\n\n> **Answer: 7 batteries total, with $43.90 remaining.**\n\n---\n\n# Part 2: Wheel Size — Torque vs. Speed\n\n**Who is right?** Ben is closer to correct, but both are partially wrong depending on context.\n\n**The physics:**\n\nFor a given motor, torque output is fixed by the motor itself. What changes at the ground is the *force* the wheel applies, which depends on wheel radius:\n\n- **Force at ground = Torque ÷ Wheel radius**\n\nSo a **larger wheel reduces the force** at the ground contact patch. That means less pushing power (less effective torque at the ground).\n\n- **Speed (linear) = Angular velocity × Wheel radius**\n\nA **larger wheel covers more distance per revolution**, so for the same motor RPM, a larger wheel gives **more speed**.\n\n**Ben is right** that larger wheels give more speed. **Alice is wrong** — larger wheels actually *reduce* effective torque at the ground.\n\n**The trade",
+     "output_sha256": "d5add533ec179810cc37f3a86a1df94963e0be011e67fdb1804ed5934c10e557",
+     "timings": {
+      "cache_n": 13,
+      "prompt_n": 304,
+      "prompt_ms": 145.638,
+      "prompt_per_token_ms": 0.47907236842105266,
+      "prompt_per_second": 2087.367307982807,
+      "predicted_n": 512,
+      "predicted_ms": 1825.379,
+      "predicted_per_token_ms": 3.572170254403131,
+      "predicted_per_second": 279.9418641279428,
+      "draft_n": 428,
+      "draft_n_accepted": 296
+     },
+     "usage": {
+      "completion_tokens": 512,
+      "prompt_tokens": 317,
+      "total_tokens": 829,
+      "prompt_tokens_details": {
+       "cached_tokens": 13
+      }
+     }
+    },
+    {
+     "warmup": false,
+     "nonce": "ae9cd31227da46a783cf6a2c2df29e0d",
+     "prompt_content": "[LocalMaxxing cache-bust nonce: ae9cd31227da46a783cf6a2c2df29e0d]\nYou are helping a small robotics club plan a weekend build. Work through each part carefully and show your reasoning.\n\n1. The club has 7 members and a budget of 412 dollars. A motor driver costs 18.50, a microcontroller 23.75, and each member wants one of each plus a shared 3D-printer spool at 27.90. After buying everything, they split the remainder evenly on batteries priced at 6.35 each. How many batteries can they buy in total, and how much money is left over?\n\n2. Two members disagree about wheel size. Alice says a larger wheel gives more torque at the ground; Ben says it gives more speed. Explain who is right, what tradeoff is actually involved, and how gear ratio changes the answer.\n\n3. Write a short, plain-English procedure (six to nine steps) for safely testing a new motor circuit for the first time, including what to check before applying power.\n\n4. Finally, propose one creative feature for the robot that would be unusual for a club project, and give two concrete risks with how you would mitigate each.\n\nAnswer all four parts in order with clear headings.",
+     "finish_reason": "length",
+     "reasoning_chars": 0,
+     "output": "# Part 1: Budget Calculation\n\n**Step-by-step breakdown:**\n\n**Costs per member:**\n- Motor driver: $18.50\n- Microcontroller: $23.75\n- Subtotal per member: $42.25\n\n**Total for 7 members:**\n- 7 × $42.25 = $295.75\n\n**Shared spool:**\n- $27.90\n\n**Total spending so far:**\n- $295.75 + $27.90 = $323.65\n\n**Remaining budget:**\n- $412.00 − $323.65 = $88.35\n\n**Split evenly among 7 members for batteries:**\n- $88.35 ÷ 7 = $12.6214... per member\n\n**Batteries at $6.35 each:**\n- Each member can afford: $12.62 ÷ $6.35 = 1 battery (using $6.35), leaving $6.27 per member\n- Total batteries: 7 × 1 = **7 batteries**\n- Total spent on batteries: 7 × $6.35 = $44.45\n\n**Money left over:**\n- $88.35 − $44.45 = **$43.90**\n\nAlternatively, if the remainder is pooled (not split per-person before buying):\n- $88.35 ÷ $6.35 = 13.91... → **13 batteries** ($82.55 spent), with **$5.80 left over**.\n\nSince the problem says \"split the remainder evenly on batteries,\" I'll interpret this as each member gets an equal share of the remainder to spend:\n\n| Item | Amount |\n|------|--------|\n| Remainder | $88.35 |\n| Per member | $12.62 |\n| Batteries per member | 1 ($6.35) |\n| **Total batteries** | **7** |\n| **Total left over** | **$43.90** |\n\n---\n\n# Part 2: Wheel Size — Torque vs. Speed\n\n**Who is right?**\n\n**Ben is correct",
+     "output_sha256": "ba0a722b279d655a6980fb2d7bf6b6cbcf82f5f173d9869217589ba982618962",
+     "timings": {
+      "cache_n": 13,
+      "prompt_n": 302,
+      "prompt_ms": 145.712,
+      "prompt_per_token_ms": 0.48249006622516555,
+      "prompt_per_second": 2072.5815306906775,
+      "predicted_n": 512,
+      "predicted_ms": 1815.816,
+      "predicted_per_token_ms": 3.5534559686888456,
+      "predicted_per_second": 281.41617873176574,
+      "draft_n": 426,
+      "draft_n_accepted": 297
+     },
+     "usage": {
+      "completion_tokens": 512,
+      "prompt_tokens": 315,
+      "total_tokens": 827,
+      "prompt_tokens_details": {
+       "cached_tokens": 13
+      }
+     }
+    }
+   ],
+   "median_nonce": "7cdf291cf6e24bb5a142f01f83264e90"
+  },
+  "code-v1": {
+   "sha256": "a737db738bd4e37881d1737f8dc51cae0295eff9ece6551d39826ce8ed43a690",
+   "runs": [
+    {
+     "warmup": true,
+     "nonce": "b84c2f0564ef4e2da6c4da5170a28138",
+     "prompt_content": "[LocalMaxxing cache-bust nonce: b84c2f0564ef4e2da6c4da5170a28138]\nImplement a small command-line tool in Python called `logtally`.\n\nRequirements:\n- It reads newline-delimited JSON log records from stdin. Each record has `ts` (ISO-8601 string), `level` (one of DEBUG, INFO, WARN, ERROR), `service` (string), and optional `latency_ms` (number).\n- It prints, per service, the count of records by level and the p50 and p95 of `latency_ms` (ignore records without latency).\n- Malformed lines must be counted and reported at the end, never crash the program.\n- Support a `--since <ISO timestamp>` flag that drops earlier records.\n- Use only the standard library.\n\nAfter the code, explain in two or three sentences how you computed percentiles and why you chose that method, then list three edge cases a unit test suite should cover.",
+     "finish_reason": "length",
+     "reasoning_chars": 0,
+     "output": "```python\n#!/usr/bin/env python3\n\"\"\"logtally – aggregate newline-delimited JSON log records from stdin.\"\"\"\n\nimport argparse\nimport json\nimport math\nimport sys\nfrom collections import defaultdict\nfrom datetime import datetime, timezone\n\n\n# ---------------------------------------------------------------------------\n# helpers\n# ---------------------------------------------------------------------------\n\nLEVELS = (\"DEBUG\", \"INFO\", \"WARN\", \"ERROR\")\n\n\ndef parse_args(argv=None):\n    parser = argparse.ArgumentParser(\n        prog=\"logtally\",\n        description=\"Aggregate JSON log records from stdin.\",\n    )\n    parser.add_argument(\n        \"--since\",\n        type=str,\n        default=None,\n        help=\"Only include records at or after this ISO-8601 timestamp.\",\n    )\n    return parser.parse_args(argv)\n\n\ndef parse_since(raw):\n    \"\"\"Return a timezone-aware datetime, or None if *raw* is falsy.\"\"\"\n    if not raw:\n        return None\n    try:\n        dt = datetime.fromisoformat(raw)\n    except (ValueError, TypeError):\n        print(f\"logtally: warning – invalid --since value {raw!r}, ignoring\",\n              file=sys.stderr)\n        return None\n    # If the caller supplied a naive timestamp, assume UTC.\n    if dt.tzinfo is None:\n        dt = dt.replace(tzinfo=timezone.utc)\n    return dt\n\n\ndef parse_record(line):\n    \"\"\"\n    Attempt to parse a single JSON log line.\n\n    Returns a dict with keys: ts (datetime), level (str), service (str),\n    latency_ms (float | None).  Returns None on any failure.\n    \"\"\"\n    try:\n        obj = json.loads(line)\n    except (json.JSONDecodeError, ValueError):\n        return None\n\n    if not isinstance(obj, dict):\n        return None\n\n    # -- required fields ----------------------------------------------------\n    ts_raw = obj.get(\"ts\")\n    level = obj.get(\"level\")\n    service = obj.get(\"service\")\n\n    if not isinstance(ts_raw, str) or not isinstance(level, str) or not isinstance(service, str):\n        return None\n\n    if level not in LEVELS:\n        return None\n\n    try:\n        ts = datetime.fromisoformat(ts_raw)\n    except (ValueError, TypeError):\n        return None\n\n    if ts.tzinfo is None:\n        ts = ts",
+     "output_sha256": "ce2619103e8862614fc992ec8f09e796509af9c7326108b3528cb1058fbd72e1",
+     "timings": {
+      "cache_n": 13,
+      "prompt_n": 239,
+      "prompt_ms": 134.881,
+      "prompt_per_token_ms": 0.5643556485355649,
+      "prompt_per_second": 1771.9322958756238,
+      "predicted_n": 512,
+      "predicted_ms": 1795.477,
+      "predicted_per_token_ms": 3.5136536203522506,
+      "predicted_per_second": 284.6040355849727,
+      "draft_n": 421,
+      "draft_n_accepted": 300
+     },
+     "usage": {
+      "completion_tokens": 512,
+      "prompt_tokens": 252,
+      "total_tokens": 764,
+      "prompt_tokens_details": {
+       "cached_tokens": 13
+      }
+     }
+    },
+    {
+     "warmup": false,
+     "nonce": "21d157a3ebf042678cd08842c2fee460",
+     "prompt_content": "[LocalMaxxing cache-bust nonce: 21d157a3ebf042678cd08842c2fee460]\nImplement a small command-line tool in Python called `logtally`.\n\nRequirements:\n- It reads newline-delimited JSON log records from stdin. Each record has `ts` (ISO-8601 string), `level` (one of DEBUG, INFO, WARN, ERROR), `service` (string), and optional `latency_ms` (number).\n- It prints, per service, the count of records by level and the p50 and p95 of `latency_ms` (ignore records without latency).\n- Malformed lines must be counted and reported at the end, never crash the program.\n- Support a `--since <ISO timestamp>` flag that drops earlier records.\n- Use only the standard library.\n\nAfter the code, explain in two or three sentences how you computed percentiles and why you chose that method, then list three edge cases a unit test suite should cover.",
+     "finish_reason": "length",
+     "reasoning_chars": 0,
+     "output": "```python\n#!/usr/bin/env python3\n\"\"\"logtally – aggregate newline-delimited JSON log records from stdin.\"\"\"\n\nimport argparse\nimport json\nimport math\nimport sys\nfrom collections import defaultdict\nfrom datetime import datetime, timezone\n\n\n# ---------------------------------------------------------------------------\n# Percentile helpers\n# ---------------------------------------------------------------------------\n\ndef percentile(sorted_data: list[float], p: float) -> float | None:\n    \"\"\"Return the *p*-th percentile (0-100) using the nearest-rank method.\n\n    For a sorted array of *n* values the rank is\n        rank = ceil(p / 100 * n)\n    clamped to [1, n].  The value at that rank is returned.\n    \"\"\"\n    if not sorted_data:\n        return None\n    n = len(sorted_data)\n    rank = math.ceil(p / 100.0 * n)\n    rank = max(1, min(rank, n))\n    return sorted_data[rank - 1]\n\n\n# ---------------------------------------------------------------------------\n# Timestamp parsing\n# ---------------------------------------------------------------------------\n\ndef parse_ts(raw: str) -> datetime:\n    \"\"\"Parse an ISO-8601 timestamp string into a timezone-aware datetime.\"\"\"\n    # Replace trailing 'Z' with +00:00 for fromisoformat compatibility\n    # (Python <3.11 doesn't accept 'Z').\n    if raw.endswith(\"Z\"):\n        raw = raw[:-1] + \"+00:00\"\n    dt = datetime.fromisoformat(raw)\n    # If no timezone info was provided, assume UTC.\n    if dt.tzinfo is None:\n        dt = dt.replace(tzinfo=timezone.utc)\n    return dt\n\n\n# ---------------------------------------------------------------------------\n# Core aggregation\n# ---------------------------------------------------------------------------\n\nVALID_LEVELS = {\"DEBUG\", \"INFO\", \"WARN\", \"ERROR\"}\n\n\ndef aggregate(records: list[dict], since: datetime | None) -> dict:\n    \"\"\"Walk *records* and build per-service stats.\n\n    Returns a dict with two keys:\n        services – {service_name: {level_counts, latencies}}\n        malformed – count of lines that could not be parsed\n    \"\"\"\n    services: dict[str, dict] = defaultdict(lambda: {\n        \"level_counts\": defaultdict(int),\n        \"latencies\": [],\n    })\n    malformed = 0\n\n    for raw_line in records:",
+     "output_sha256": "5a3492c8b8311b009b047bd25941d44c16a9ebafad15478a33f183b98479cce8",
+     "timings": {
+      "cache_n": 13,
+      "prompt_n": 239,
+      "prompt_ms": 123.435,
+      "prompt_per_token_ms": 0.5164644351464436,
+      "prompt_per_second": 1936.241746668287,
+      "predicted_n": 512,
+      "predicted_ms": 1791.851,
+      "predicted_per_token_ms": 3.506557729941292,
+      "predicted_per_second": 285.17996194996124,
+      "draft_n": 422,
+      "draft_n_accepted": 300
+     },
+     "usage": {
+      "completion_tokens": 512,
+      "prompt_tokens": 252,
+      "total_tokens": 764,
+      "prompt_tokens_details": {
+       "cached_tokens": 13
+      }
+     }
+    },
+    {
+     "warmup": false,
+     "nonce": "887460ed0af949fc8e4bc30bddcb0ee9",
+     "prompt_content": "[LocalMaxxing cache-bust nonce: 887460ed0af949fc8e4bc30bddcb0ee9]\nImplement a small command-line tool in Python called `logtally`.\n\nRequirements:\n- It reads newline-delimited JSON log records from stdin. Each record has `ts` (ISO-8601 string), `level` (one of DEBUG, INFO, WARN, ERROR), `service` (string), and optional `latency_ms` (number).\n- It prints, per service, the count of records by level and the p50 and p95 of `latency_ms` (ignore records without latency).\n- Malformed lines must be counted and reported at the end, never crash the program.\n- Support a `--since <ISO timestamp>` flag that drops earlier records.\n- Use only the standard library.\n\nAfter the code, explain in two or three sentences how you computed percentiles and why you chose that method, then list three edge cases a unit test suite should cover.",
+     "finish_reason": "length",
+     "reasoning_chars": 0,
+     "output": "```python\n#!/usr/bin/env python3\n\"\"\"logtally – aggregate newline-delimited JSON log records from stdin.\"\"\"\n\nimport argparse\nimport json\nimport math\nimport sys\nfrom collections import defaultdict\nfrom datetime import datetime, timezone\n\n\n# ---------------------------------------------------------------------------\n# Percentile helpers\n# ---------------------------------------------------------------------------\n\ndef percentile(sorted_data: list[float], p: float) -> float | None:\n    \"\"\"Return the *p*-th percentile (0-100) using the 'exclusive' /\n    linear-interpolation method (equivalent to numpy's default).\n\n    For a sorted array of length *n* the rank is  r = p/100 * (n + 1).\n    We linearly interpolate between the two surrounding data points.\n    \"\"\"\n    n = len(sorted_data)\n    if n == 0:\n        return None\n    if n == 1:\n        return float(sorted_data[0])\n\n    rank = (p / 100.0) * (n + 1)          # 1-based virtual rank\n\n    if rank <= 1:\n        return float(sorted_data[0])\n    if rank >= n:\n        return float(sorted_data[-1])\n\n    lo = int(math.floor(rank)) - 1        # 0-based index of lower neighbour\n    hi = lo + 1\n    frac = rank - math.floor(rank)\n    return sorted_data[lo] + frac * (sorted_data[hi] - sorted_data[lo])\n\n\n# ---------------------------------------------------------------------------\n# Timestamp parsing\n# ---------------------------------------------------------------------------\n\ndef parse_ts(raw: str) -> datetime:\n    \"\"\"Parse an ISO-8601 string into a timezone-aware *datetime* (UTC).\"\"\"\n    # Replace trailing 'Z' with +00:00 for fromisoformat compatibility\n    # (Python < 3.11 doesn't accept 'Z').\n    if raw.endswith(\"Z\"):\n        raw = raw[:-1] + \"+00:00\"\n    dt = datetime.fromisoformat(raw)\n    if dt.tzinfo is None:\n        dt = dt.replace(tzinfo=timezone.utc)\n    return dt\n\n\n# ---------------------------------------------------------------------------\n# Core aggregation\n# ---------------------------------------------------------------------------\n\nLEVELS = (\"DEBUG\", \"INFO\", \"WARN\", \"ERROR\")\n\n\ndef aggregate(records: list[dict]) -> dict[str, dict]:\n    \"\"\"",
+     "output_sha256": "9e0124905d88928f07f0d999579750f7f9e0f2f5235de00b36b3874614da94d3",
+     "timings": {
+      "cache_n": 13,
+      "prompt_n": 235,
+      "prompt_ms": 126.769,
+      "prompt_per_token_ms": 0.5394425531914894,
+      "prompt_per_second": 1853.765510495468,
+      "predicted_n": 512,
+      "predicted_ms": 1749.446,
+      "predicted_per_token_ms": 3.423573385518591,
+      "predicted_per_second": 292.09246812991086,
+      "draft_n": 411,
+      "draft_n_accepted": 305
+     },
+     "usage": {
+      "completion_tokens": 512,
+      "prompt_tokens": 248,
+      "total_tokens": 760,
+      "prompt_tokens_details": {
+       "cached_tokens": 13
+      }
+     }
+    },
+    {
+     "warmup": false,
+     "nonce": "afc3b27c00a9420a8161f126ba304367",
+     "prompt_content": "[LocalMaxxing cache-bust nonce: afc3b27c00a9420a8161f126ba304367]\nImplement a small command-line tool in Python called `logtally`.\n\nRequirements:\n- It reads newline-delimited JSON log records from stdin. Each record has `ts` (ISO-8601 string), `level` (one of DEBUG, INFO, WARN, ERROR), `service` (string), and optional `latency_ms` (number).\n- It prints, per service, the count of records by level and the p50 and p95 of `latency_ms` (ignore records without latency).\n- Malformed lines must be counted and reported at the end, never crash the program.\n- Support a `--since <ISO timestamp>` flag that drops earlier records.\n- Use only the standard library.\n\nAfter the code, explain in two or three sentences how you computed percentiles and why you chose that method, then list three edge cases a unit test suite should cover.",
+     "finish_reason": "length",
+     "reasoning_chars": 0,
+     "output": "```python\n#!/usr/bin/env python3\n\"\"\"logtally – aggregate newline-delimited JSON log records from stdin.\"\"\"\n\nimport argparse\nimport json\nimport math\nimport sys\nfrom collections import defaultdict\nfrom datetime import datetime, timezone\n\n\ndef parse_args(argv=None):\n    parser = argparse.ArgumentParser(\n        prog=\"logtally\",\n        description=\"Aggregate JSON log records from stdin by service and level.\",\n    )\n    parser.add_argument(\n        \"--since\",\n        type=str,\n        default=None,\n        help=\"Only include records at or after this ISO-8601 timestamp.\",\n    )\n    return parser.parse_args(argv)\n\n\ndef parse_since(raw):\n    \"\"\"Parse an ISO-8601 timestamp string into a timezone-aware datetime.\n\n    Returns None if *raw* is None.  Raises ValueError on bad input.\n    \"\"\"\n    if raw is None:\n        return None\n    # Handle the common 'Z' suffix that fromisoformat didn't accept before 3.11.\n    cleaned = raw.replace(\"Z\", \"+00:00\") if raw.endswith(\"Z\") else raw\n    dt = datetime.fromisoformat(cleaned)\n    # If the caller supplied a naive timestamp, assume UTC so comparisons work.\n    if dt.tzinfo is None:\n        dt = dt.replace(tzinfo=timezone.utc)\n    return dt\n\n\ndef parse_record_ts(raw):\n    \"\"\"Parse the *ts* field of a log record into a timezone-aware datetime.\"\"\"\n    cleaned = raw.replace(\"Z\", \"+00:00\") if raw.endswith(\"Z\") else raw\n    dt = datetime.fromisoformat(cleaned)\n    if dt.tzinfo is None:\n        dt = dt.replace(tzinfo=timezone.utc)\n    return dt\n\n\ndef percentile(sorted_data, p):\n    \"\"\"Compute the p-th percentile using the *nearest-rank* method.\n\n    *sorted_data* must be a sorted list of numbers.  *p* is in [0, 100].\n    Returns None for an empty list.\n    \"\"\"\n    if not sorted_data:\n        return None\n    n = len(sorted_data)\n    # Nearest-rank: ceil(p/100 * n), clamped to [1, n].\n    rank = math.ceil(p / 100.0 *",
+     "output_sha256": "66a0d81d824585733d9ea1ac317a1056db8add3b48e3153de3e34b76ea5cfa5e",
+     "timings": {
+      "cache_n": 13,
+      "prompt_n": 240,
+      "prompt_ms": 126.193,
+      "prompt_per_token_ms": 0.5258041666666666,
+      "prompt_per_second": 1901.8487554777207,
+      "predicted_n": 512,
+      "predicted_ms": 1742.644,
+      "predicted_per_token_ms": 3.410262230919765,
+      "predicted_per_second": 293.2325822141527,
+      "draft_n": 409,
+      "draft_n_accepted": 306
+     },
+     "usage": {
+      "completion_tokens": 512,
+      "prompt_tokens": 253,
+      "total_tokens": 765,
+      "prompt_tokens_details": {
+       "cached_tokens": 13
+      }
+     }
+    }
+   ],
+   "median_nonce": "887460ed0af949fc8e4bc30bddcb0ee9"
+  }
+ },
+ "cmd": [
+  "$HOME/Documents/Archives/llama.cpp-builds/v7j/build-cuda/bin/llama-server",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8013",
+  "--api-key",
+  "<local-key>",
+  "--n-gpu-layers",
+  "all",
+  "--fit",
+  "off",
+  "--no-context-shift",
+  "--flash-attn",
+  "on",
+  "--batch-size",
+  "512",
+  "--threads",
+  "8",
+  "--threads-batch",
+  "8",
+  "--parallel",
+  "1",
+  "--cache-ram",
+  "0",
+  "--slots",
+  "--metrics",
+  "--jinja",
+  "--reasoning",
+  "on",
+  "--reasoning-effort",
+  "xhigh",
+  "--reasoning-preserve",
+  "--model",
+  "$HOME/Models/qwen4-35b-a3b-unsloth/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+  "--alias",
+  "Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002",
+  "--ctx-size",
+  "196608",
+  "--cache-type-k",
+  "q8_0",
+  "--cache-type-v",
+  "q8_0",
+  "--ubatch-size",
+  "512",
+  "--ctx-checkpoints",
+  "8",
+  "--reasoning-budget",
+  "-1",
+  "--temp",
+  "1.0",
+  "--top-p",
+  "0.95",
+  "--top-k",
+  "20",
+  "--min-p",
+  "0.0",
+  "--presence-penalty",
+  "0.0",
+  "--repeat-penalty",
+  "1.0",
+  "--lazy-mode",
+  "on",
+  "--spec-type",
+  "draft-mtp",
+  "--spec-draft-n-max",
+  "2",
+  "--spec-draft-n-ubatch",
+  "16",
+  "--spec-draft-type-k",
+  "q4_0",
+  "--spec-draft-type-v",
+  "q4_0",
+  "--spec-draft-vocab",
+  "$HOME/Dev/ai/llamacpp-local/draft-vocab.txt",
+  "--spec-draft-vocab-n",
+  "16384"
+ ],
+ "build": {
+  "tree": "$HOME/Documents/Archives/llama.cpp-builds/v7j",
+  "commit": "690602883",
+  "branch": "v7j",
+  "dirty_files": 0,
+  "binary_mtime": "2026-12-06 06:37:22"
+ },
+ "ctx": 196608,
+ "peak_mib": 23072
+}

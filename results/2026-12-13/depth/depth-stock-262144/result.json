@@ -1,0 +1,183 @@
+{
+ "profile": "stock",
+ "model": "~/Models/qwen4-35b-a3b-gsq-graft/iq3s-e6/Qwen4-35B-A3B-GSQ-graft-iq3s-e6-00001-of-00002.gguf",
+ "ctx": 262144,
+ "depths": [
+  0,
+  131072,
+  245760
+ ],
+ "chunks": [
+  2048,
+  8192
+ ],
+ "cmd": [
+  "~/Dev/ai/llama.cpp-builds/stock-0f8f3d7/build-cuda/bin/llama-server",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8013",
+  "all",
+  "--fit",
+  "off",
+  "--no-context-shift",
+  "--flash-attn",
+  "on",
+  "--batch-size",
+  "512",
+  "--threads",
+  "8",
+  "--threads-batch",
+  "8",
+  "--parallel",
+  "1",
+  "--cache-ram",
+  "0",
+  "--slots",
+  "--metrics",
+  "--jinja",
+  "--reasoning",
+  "on",
+  "--reasoning-effort",
+  "xhigh",
+  "--reasoning-preserve",
+  "--model",
+  "~/Models/qwen4-35b-a3b-gsq-graft/iq3s-e6/Qwen4-35B-A3B-GSQ-graft-iq3s-e6-00001-of-00002.gguf",
+  "--alias",
+  "stock-e6",
+  "--ctx-size",
+  "262144",
+  "--cache-type-k",
+  "q8_0",
+  "--cache-type-v",
+  "q8_0",
+  "--ubatch-size",
+  "2048",
+  "--ctx-checkpoints",
+  "8",
+  "--reasoning-budget",
+  "-1",
+  "--temp",
+  "1.0",
+  "--top-p",
+  "0.95",
+  "--top-k",
+  "20",
+  "--min-p",
+  "0.0",
+  "--presence-penalty",
+  "0.0",
+  "--repeat-penalty",
+  "1.0",
+  "--lazy-mode",
+  "on",
+  "--batch-size",
+  "2048",
+  "--n-predict",
+  "98304",
+  "--spec-type",
+  "draft-mtp",
+  "--spec-draft-n-max",
+  "2",
+  "--spec-draft-n-ubatch",
+  "512",
+  "--spec-draft-sampling",
+  "probabilistic",
+  "--spec-draft-type-k",
+  "q4_0",
+  "--spec-draft-type-v",
+  "q4_0"
+ ],
+ "build": {
+  "tree": "~/Dev/ai/llama.cpp-builds/stock-0f8f3d7",
+  "commit": "0f8f3d7b9",
+  "branch": "",
+  "dirty_files": 0,
+  "binary_mtime": "2026-12-13 22:07:45"
+ },
+ "peak_mib": 22406,
+ "status": "ok",
+ "gpu_s": 111.0,
+ "summary": {
+  "chunk 2048 at 0": 4852,
+  "chunk 8192 at 0": 4353,
+  "fill 10240-131072": 4019,
+  "chunk 2048 at 131072": 3158,
+  "chunk 8192 at 131072": 3475,
+  "fill 141312-245760": 3250,
+  "chunk 2048 at 245760": 2772,
+  "chunk 8192 at 245760": 2929,
+  "decode code at 10240": {
+   "tps": 186.3,
+   "runs": [
+    190.5,
+    182.2
+   ],
+   "acceptance": 0.792,
+   "prompt_n": [
+    72,
+    4
+   ]
+  },
+  "decode prose at 10240": {
+   "tps": 127.5,
+   "runs": [
+    131.2,
+    123.8
+   ],
+   "acceptance": 0.379,
+   "prompt_n": [
+    46,
+    4
+   ]
+  },
+  "decode code at 141312": {
+   "tps": 154.9,
+   "runs": [
+    154.2,
+    155.6
+   ],
+   "acceptance": 0.714,
+   "prompt_n": [
+    72,
+    4
+   ]
+  },
+  "decode prose at 141312": {
+   "tps": 120.6,
+   "runs": [
+    125.0,
+    116.3
+   ],
+   "acceptance": 0.439,
+   "prompt_n": [
+    46,
+    4
+   ]
+  },
+  "decode code at 256000": {
+   "tps": 144.4,
+   "runs": [
+    145.1,
+    143.8
+   ],
+   "acceptance": 0.751,
+   "prompt_n": [
+    72,
+    4
+   ]
+  },
+  "decode prose at 256000": {
+   "tps": 104.4,
+   "runs": [
+    99.7,
+    109.0
+   ],
+   "acceptance": 0.397,
+   "prompt_n": [
+    46,
+    4
+   ]
+  }
+ }
+}

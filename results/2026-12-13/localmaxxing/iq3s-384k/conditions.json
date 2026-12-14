@@ -1,0 +1,18 @@
+{
+ "start": {
+  "governor": "performance",
+  "platform_profile": null,
+  "loadavg": "0.78 1.52 2.23 1/1537 2285455",
+  "gpu": {
+   "name": "NVIDIA GeForce RTX 3090",
+   "driver_version": "620.73.04",
+   "memory.free": "24095",
+   "temperature.gpu": "49.66",
+   "power.draw": "19.96",
+   "power.limit": "350.00"
+  },
+  "gpu_apps": []
+ },
+ "during": {},
+ "gpu_s": 36.8
+}

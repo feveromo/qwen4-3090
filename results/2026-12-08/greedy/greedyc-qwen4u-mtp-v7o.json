@@ -1,0 +1,129 @@
+{
+ "env": {},
+ "ctx": 32768,
+ "runs": [
+  {
+   "lp": [],
+   "prompt": "Write a Python class LRUCache with get and put in O(1), using an OrderedDict. Include type hints.",
+   "reasoning": "The user wants a Python class LRUCache with get and put in O(1), using OrderedDict, with type hints. Let me write clean, well-documented code.\n\nKey points:\n- Use `collections.OrderedDict`\n- `get`: return value if key exists, move_to_end(key), else -1\n- `put`: if key exists, update value and move_to_end; else insert, and if over capacity, popitem(last=False)\n- Type hints: `Generic`? Could make it generic with TypeVar for value type. Let's provide a generic version but keep it simple. Maybe provide a straightforward `int`-valued version plus mention generic variant. Actually a generic version is nice and still simple.\n\nLet me write:\n\n```python\nfrom collections import OrderedDict\nfrom typing import Generic, TypeVar\n\nK = TypeVar(\"K\")\nV = TypeVar(\"V\")\n\n\nclass LRUCache(Generic[K, V]):\n    \"\"\"Least-recently-used cache with O(1) get and put.\"\"\"\n\n    __slots__ = (\"_capacity\", \"_data\")\n\n    def __init__(self, capacity: int) -> None:\n        if capacity <= 0:\n            raise ValueError(\"capacity must be positive\")\n        self._capacity = capacity\n        self._data: \"OrderedDict[K, V]\" = OrderedDict()\n\n    def get(self, key: K) -> V | None:\n        ...\n```\n\nHmm, `V | None` requires Python 3.10+ or `from __future__ import annotations`. I'll use `Optional[V]` for broad compatibility, or use `from __future__ import annotations`. Let me use `Optional` to be safe and note it.\n\nActually, a common LeetCode-style version returns -1 for missing. But with generics, `None` is more natural. I'll do `Optional[V]` and mention the -1 variant.\n\nAlso note: `move_to_end` is O(1), `popitem(last=False)` is O(1).\n\nLet me also add `__len__`, `__contains__`, and maybe a `keys()` in MRU order. Keep it focused but useful.\n\nAlso mention thread-safety caveat and that `OrderedDict` is not needed since Python 3.7 dicts preserve insertion order but lack `move_to_end`.\n\nLet me write the code with a docstring and a small demo/test.\n\nI'll include:\n\n```python\nfrom __future__ import annotations\n\nfrom collections import OrderedDict\nfrom typing import Generic, Iterator, Optional, TypeVar\n\nK = TypeVar(\"K\")\nV = TypeVar(\"V\")\n\n\nclass LRUCache(Generic[K, V]):\n    \"\"\"A fixed-capacity LRU (least recently used) cache.\n\n    Both :meth:`get` and :meth:`put` run in O(1) average time.\n\n    Implementation notes\n    --------------------\n    ``OrderedDict`` keeps entries in insertion order and exposes\n    ``move_to_end``",
+   "content": "",
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 47,
+    "prompt_ms": 256.391,
+    "prompt_per_token_ms": 5.455127659574469,
+    "prompt_per_second": 183.31376686389146,
+    "predicted_n": 640,
+    "predicted_ms": 2434.118,
+    "predicted_per_token_ms": 3.809261345852895,
+    "predicted_per_second": 262.51808663343354,
+    "draft_n": 568,
+    "draft_n_accepted": 354
+   },
+   "wall": 2.696110725402832
+  },
+  {
+   "lp": [],
+   "prompt": "Write a C function that reverses a singly linked list in place and a small main() that tests it.",
+   "reasoning": "Write a C function to reverse a singly linked list in place, plus a small main() to test it. Include struct definition, print function, memory freeing, and explanation. Keep it clean and correct.\n\nLet me write it carefully.\n\n```c\n#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct Node {\n    int value;\n    struct Node *next;\n} Node;\n\n/* Reverse a singly linked list in place.\n   Returns the new head (NULL if the list was empty). */\nNode *reverse_list(Node *head)\n{\n    Node *prev = NULL;\n    Node *curr = head;\n\n    while (curr != NULL) {\n        Node *next = curr->next;  /* save the rest of the list */\n        curr->next = prev;        /* flip the pointer */\n        prev = curr;              /* advance prev */\n        curr = next;              /* advance curr */\n    }\n    return prev;                  /* prev is the new head */\n}\n```\n\nThen helpers: push_front or build list, print list, free list.\n\nmain: build 1..5, print, reverse, print, free. Also test empty list and single node.\n\nLet me write full code with a build function.\n\nI'll also mention complexity O(n) time, O(1) space, and note about not losing the tail.\n\nProvide sample output.\n\nLet me write the complete program.\n\n```c\n#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct Node {\n    int value;\n    struct Node *next;\n} Node;\n\n/* ---- core routine ---- */\nNode *reverse_list(Node *head)\n{\n    Node *prev = NULL;\n    Node *curr = head;\n\n    while (curr != NULL) {\n        Node *next = curr->next;   /* remember what comes after */\n        curr->next = prev;         /* reverse one link */\n        prev = curr;\n        curr = next;\n    }\n    return prev;\n}\n\n/* ---- test helpers ---- */\nNode *new_node(int value)\n{\n    Node *n = malloc(sizeof *n);\n    if (!n) { perror(\"malloc\"); exit(EXIT_FAILURE); }\n    n->value = value;\n    n->next = NULL;\n    return n;\n}\n\n/* prepend so the list ends up 1 -> 2 -> ... -> n */\nNode *build(int n)\n{\n    Node *head = NULL;\n    for (int i = n; i >= 1; --i) {\n        Node *node = new_node(i);\n        node->next = head;\n        head = node;\n    }\n    return head;\n}\n\nvoid print_list(const char *label, const Node *head)\n{\n    printf(\"%-22s\", label);\n    for (const Node *p = head; p; p = p->",
+   "content": "",
+   "timings": {
+    "cache_n": 14,
+    "prompt_n": 31,
+    "prompt_ms": 73.356,
+    "prompt_per_token_ms": 2.366322580645161,
+    "prompt_per_second": 422.59665194394466,
+    "predicted_n": 640,
+    "predicted_ms": 2262.877,
+    "predicted_per_token_ms": 3.541278560250391,
+    "predicted_per_second": 282.38388564645805,
+    "draft_n": 538,
+    "draft_n_accepted": 370
+   },
+   "wall": 2.338080644607544
+  },
+  {
+   "lp": [],
+   "prompt": "Refactor this JavaScript to async/await:\nfunction load(u, cb){ fetch(u).then(r=>r.json()).then(j=>cb(null,j)).catch(e=>cb(e)); }",
+   "reasoning": "The user wants a refactor of a callback-based fetch wrapper into async/await. Let me provide a clean refactor, plus notes on improvements (checking `r.ok`, error handling, etc.).\n\nOriginal:\n```js\nfunction load(u, cb){ fetch(u).then(r=>r.json()).then(j=>cb(null,j)).catch(e=>cb(e)); }\n```\n\nRefactor options:\n\n1. Direct async version returning a promise:\n```js\nasync function load(u) {\n  const r = await fetch(u);\n  return await r.json();\n}\n```\n\n2. If they want to keep the callback signature (drop-in replacement):\n```js\nasync function load(u, cb) {\n  try {\n    const r = await fetch(u);\n    const j = await r.json();\n    cb(null, j);\n  } catch (e) {\n    cb(e);\n  }\n}\n```\nBut note: an async function always returns a promise, so if cb throws, the error is swallowed into the returned promise. Better to just return the value.\n\n3. Improved version with `r.ok` check \u2014 note that `r.json()` doesn't reject on 404/500, so the original silently parses error bodies. That's a real bug worth mentioning.\n\nLet me write a concise answer with the main refactor and a hardened version.\n\nAlso mention AbortSignal support maybe. Keep it focused.\n\nFormat: short code blocks, brief explanation. Not too long.",
+   "content": "## Direct refactor\n\n```js\nasync function load(u) {\n  const r = await fetch(u);\n  return await r.json();\n}\n```\n\nCallers now do:\n\n```js\ntry {\n  const data = await load('/api/thing');\n} catch (e) {\n  // network error, bad JSON, etc.\n}\n```\n\n## If you must keep the callback signature\n\n```js\nasync function load(u, cb) {\n  try {\n    const r = await fetch(u);\n    cb(null, await r.json());\n  } catch (e) {\n    cb(e);\n  }\n}\n```\n\nCaveat: this always returns a promise, so if `cb` itself throws, the error won't reach `cb` \u2014 it lands in the returned (unhandled) promise. Prefer the version that just returns the value.\n\n## Worth fixing while you're here\n\nThe original never checks `r.ok`. `fetch` only rejects on network failure, so a 404 or 500 falls through to `r.json()` \u2014 you either get the error body parsed as \"success,\" or a confusing `SyntaxError` from an HTML error page.\n\n```js\nasync function load(u, { signal } = {}) {\n  const r = await fetch(u, { signal });\n  if (!r.ok) {\n    throw new Error(`Request failed: ${r.status} ${r.statusText} (${u})`);\n  }",
+   "timings": {
+    "cache_n": 14,
+    "prompt_n": 48,
+    "prompt_ms": 77.28,
+    "prompt_per_token_ms": 1.61,
+    "prompt_per_second": 621.1180124223603,
+    "predicted_n": 640,
+    "predicted_ms": 2237.7,
+    "predicted_per_token_ms": 3.5018779342723003,
+    "predicted_per_second": 285.5610671671806,
+    "draft_n": 529,
+    "draft_n_accepted": 374
+   },
+   "wall": 2.3171911239624023
+  },
+  {
+   "lp": [],
+   "prompt": "Explain in three paragraphs why the sky is blue, for a curious twelve-year-old.",
+   "reasoning": "The user wants a three-paragraph explanation of why the sky is blue, pitched at a curious twelve-year-old. I should make it engaging, accurate, and appropriately detailed. Key physics: sunlight looks white but is a mix of all colors; air molecules scatter light; Rayleigh scattering is much stronger for shorter (blue) wavelengths, scaling as 1/\u03bb\u2074; violet scatters even more than blue, but the sky doesn't look violet because the sun emits less violet, there's more violet in the mix being absorbed... actually the main reasons: less violet in sunlight, and human eyes are much less sensitive to violet, plus our eyes' cone response mixes the scattered blue with some green/red to give \"sky blue.\" Also mention why sunsets are red (longer path, blue scattered out) as a nice bonus, and why the sky is white/gray on hazy days (larger particles scatter all wavelengths).\n\nThree paragraphs. Keep it fun and clear. Use analogies appropriate for a 12-year-old. Maybe mention Rayleigh scattering by name since a curious 12-year-old might enjoy the term.\n\nLet me write it well \u2014 not too long, but substantive. Three solid paragraphs.\n\nParagraph 1: Sunlight looks white but is a rainbow mix; each color has a different wavelength; blue light has shorter, more energetic waves.\n\nParagraph 2: Air is made of tiny molecules (nitrogen, oxygen). Light is a wave that makes the electrons in these molecules jiggle, and jiggling charges re-emit light in all directions \u2014 scattering. Short wavelengths scatter much more efficiently (about 10x more for blue than red \u2014 Rayleigh scattering, \u221d1/\u03bb\u2074). So blue light gets bounced around the sky in every direction, like a giant diffuse glow, and when you look up (away from the sun) your eyes catch that scattered blue coming from all over.\n\nParagraph 3: Why not violet (which scatters even more)? Sun emits less violet, atmosphere absorbs some UV/violet, and our eyes are far less sensitive to violet and our color vision blends the mix into sky blue. Bonus: sunsets red because light travels a longer path and blue is scattered out before reaching you; hazy days look white because bigger dust/water droplets scatter all colors equally (Mie scattering). Encourage curiosity: try looking at a photo, or a prism, etc.\n\nKeep tone friendly, avoid being condescending. Use concrete numbers where helpful.",
+   "content": "**Sunlight is a secret rainbow.** The light from the Sun looks white or yellow, but it's actually a blend of every color at once. Each color is a wave, and the colors differ in how long those waves are: red light has long, lazy waves, while blue and violet have short, choppy ones. You've seen proof of this \u2014 a prism or a raindrop or a CD can split white light back into its colors, because each color bends by a slightly different amount. So the first piece of the puzzle is that \"white\" sunlight is really a whole spectrum packed together, with",
+   "timings": {
+    "cache_n": 14,
+    "prompt_n": 27,
+    "prompt_ms": 65.375,
+    "prompt_per_token_ms": 2.4212962962962963,
+    "prompt_per_second": 413.00191204588907,
+    "predicted_n": 640,
+    "predicted_ms": 2819.407,
+    "predicted_per_token_ms": 4.412217527386542,
+    "predicted_per_second": 226.64340409171146,
+    "draft_n": 667,
+    "draft_n_accepted": 305
+   },
+   "wall": 2.886413812637329
+  },
+  {
+   "lp": [],
+   "prompt": "Write a short story (about 250 words) about a lighthouse keeper who finds a message in a bottle.",
+   "reasoning": "The user wants a short story, about 250 words, about a lighthouse keeper who finds a message in a bottle. Let me write something evocative, complete, with a satisfying turn. Aim for ~250 words.\n\nLet me craft it carefully \u2014 literary, atmospheric, with an emotional payoff.\n\nIdea: An aging keeper, isolated, years into his solitude. Finds a bottle. The message is... something that reframes things. Maybe the message is from himself, years ago \u2014 he threw it in as a boy. Or the message is a lighthouse keeper's log from the other side. Or the message is mundane and beautiful: \"I saw your light. It got me home.\" That's a good payoff \u2014 the keeper who thought no one saw his light learns someone did.\n\nLet me write that. Around 250 words.\n\nDraft:\n\nThe bottle came in on the morning tide, wedged among the kelp below the east rocks.\n\nEllis had kept the light at Cairn Point for nineteen years. In that time he had found exactly one other thing in the sea: a shoe, a door, the plastic skeleton of a doll. The bottle was green glass, corked with wax, and inside was a single card, folded small.\n\nHe read it in the tower, eating a cold sandwich, the lamp turning above him like a slow yellow eye.\n\n*I saw your light. It got me home.*\n\nNo name. No date. The paper was soft with salt.\n\nHe thought about throwing it back. That was the honest impulse \u2014 the sea had given him a thing and he wanted to return it, complete, to where it came from. But he was sixty-one and his hands were bad and the cork was swollen, and besides, the card said what it said.\n\n*I saw your light.*\n\nFor nineteen years he had climbed two hundred and eleven steps every dusk, trimmed the wick, polished the lens, logged the weather. He had done it as if the dark were the only witness. Now there was a stranger somewhere out past the horizon who had been one too.\n\nEllis put the card in his pocket, next to the photograph he no longer looked at.\n\nThen he went down to trim the wick, though it did not need trimming, and climbed back up, and stayed until morning.\n\nThat's about 250 words. Let me count roughly.\n\nActually let me count: \nPara 1: \"The bottle came in on the morning tide, wedged among the kelp below the east rocks.\" = 16\nPara 2: ~45\nPara 3: ~20\nPara 4: 8\nPara 5: 8\nPara 6: ~45\nPara 7: 3\nPara 8: ~40\nPara 9: ~25\nPara 10: ~30\n\nTotal roughly 240-250. Good.\n\nLet me refine slightly. \"the plastic skeleton of a doll\" \u2014 nice.",
+   "content": "",
+   "timings": {
+    "cache_n": 14,
+    "prompt_n": 34,
+    "prompt_ms": 68.742,
+    "prompt_per_token_ms": 2.021823529411765,
+    "prompt_per_second": 494.60300835006257,
+    "predicted_n": 640,
+    "predicted_ms": 2636.539,
+    "predicted_per_token_ms": 4.126039123630673,
+    "predicted_per_second": 242.36318901408245,
+    "draft_n": 626,
+    "draft_n_accepted": 325
+   },
+   "wall": 2.707064151763916
+  },
+  {
+   "lp": [],
+   "prompt": "Summarize the main causes of the French Revolution in a bulleted list with one sentence per bullet.",
+   "reasoning": "The user wants a bulleted list summarizing the main causes of the French Revolution, one sentence per bullet. Straightforward. Let me give accurate, concise causes.\n\nMain causes:\n1. Social inequality (Ancien R\u00e9gime estate system \u2014 First and Second Estates exempt from most taxes, Third Estate bore the burden)\n2. Financial crisis from state bankruptcy \u2014 costly wars (Seven Years' War, American War of Independence), inefficient tax system\n3. Regressive taxation falling on the peasantry (taille, tithe, feudal dues)\n4. Poor harvests and food prices / bread shortages, 1788 hailstorm, famine 1789\n5. Enlightenment ideas questioning absolutism and privilege (Rousseau, Voltaire, Montesquieu)\n6. Weak/indecisive monarchy \u2014 Louis XVI, inability to reform, resistance of parlements, nobility\n7. Political structure \u2014 Estates-General, no representation proportional to population, voting by order\n8. Example of American Revolution \u2014 success of revolutionary ideas, return of veterans\n9. Rise of bourgeois resentment \u2014 educated wealthy commoners excluded from top offices/power\n10. The calling of Estates-General in 1789 and its procedural crisis triggering National Assembly.\n\nKeep each bullet one sentence. Maybe 8-10 bullets. Format with bold lead-ins for readability.",
+   "content": "**Main Causes of the French Revolution**\n\n- **Rigid social hierarchy:** French society was divided into three estates, with the clergy and nobility enjoying legal privileges and tax exemptions while the roughly 97% common in the Third Estate carried the burdens of the state.\n- **Chronic financial collapse:** Decades of costly wars\u2014especially the Seven Years' War and American War of Independence\u2014left the treasury near bankruptcy by the late 1780s.\n- **An unfair tax system:** Because the wealthiest estates largely avoided direct taxation, the burden fell on peasants and urban commoners through the taille, the church tithe, and feudal dues.\n- **Food shortages and economic hardship:** Bad harvests in 1788 and soaring bread prices in 1789 caused widespread hunger and unrest among the urban poor and rural laborers.\n- **Enlightenment ideas:** Writers such as Rousseau, Voltaire, and Montesquieu spread critiques of absolute monarchy, hereditary privilege, and the divine right of kings.\n- **The example of America:** The successful American Revolution, along with French veterans who fought in it, showed that Enlightenment ideals could be put into practice.\n- **A weak and indecisive monarchy:** Louis XVI repeatedly failed to force fiscal reforms past a resistant nobility and the parlements, eroding confidence in the crown's ability to govern.\n- **Resentment of an excluded bourgeoisie:** Educated, often wealthy middle-class professionals held significant economic power but little political influence or access to elite offices.\n- **A flawed political system:** The Estates-General had not been convened since 1614, and its traditional voting by estate rather than by head guaranteed that the Third Estate could",
+   "timings": {
+    "cache_n": 14,
+    "prompt_n": 30,
+    "prompt_ms": 69.221,
+    "prompt_per_token_ms": 2.307366666666667,
+    "prompt_per_second": 433.3944901113823,
+    "predicted_n": 640,
+    "predicted_ms": 2766.338,
+    "predicted_per_token_ms": 4.32916744913928,
+    "predicted_per_second": 230.99129607444934,
+    "draft_n": 658,
+    "draft_n_accepted": 309
+   },
+   "wall": 2.837491512298584
+  }
+ ],
+ "drafter": "profile",
+ "profile": "qwen4u-mtp",
+ "peak": 20328
+}

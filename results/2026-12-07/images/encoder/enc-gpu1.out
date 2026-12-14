@@ -1,0 +1,5 @@
+init 106 ms (gpu=1 threads=8 fa=-1)
+/tmp/p3/img/screen-1683.png: 1683x1229 -> 2014 tokens, preprocess 26 ms, encode ms: 383 307 305  | sum -2766.79 sumsq 10262.4
+/tmp/p3/img/screen-2560.png: 2560x1408 -> 3520 tokens, preprocess 21 ms, encode ms: 739 730 725  | sum -4555.08 sumsq 13579.6
+/tmp/p3/img/big-photo.png: 2560x1408 -> 3520 tokens, preprocess 64 ms, encode ms: 727 728 728  | sum -2782.12 sumsq 16479.9
+rc 0 peak 1578 MiB

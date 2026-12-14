@@ -1,0 +1,38 @@
+{
+ "env": {},
+ "ctx": 393216,
+ "peak_after_load": 19718,
+ "peak_after_request": 19782,
+ "timings": {
+  "cache_n": 0,
+  "prompt_n": 38,
+  "prompt_ms": 222.627,
+  "prompt_per_token_ms": 5.858605263157895,
+  "prompt_per_second": 170.6890898228876,
+  "predicted_n": 256,
+  "predicted_ms": 920.247,
+  "predicted_per_token_ms": 3.6088117647058824,
+  "predicted_per_second": 277.099517846839,
+  "draft_n": 216,
+  "draft_n_accepted": 146
+ },
+ "log": [
+  "0.01.273.624 I llama_kv_cache:      CUDA0 KV buffer size =  4080.00 MiB",
+  "0.01.274.336 I llama_memory_recurrent:      CUDA0 RS buffer size =   189.28 MiB",
+  "0.01.274.342 I llama_memory_recurrent: size =  189.28 MiB (     1 cells,  40 layers,  1 seqs  2 rs_seq), R (f32):    8.44 MiB, S (f32):  180.00 MiB, P (f32):    0.84 MiB",
+  "0.01.277.106 I llama_kv_cache:      CUDA0 KV buffer size =   270.00 MiB",
+  "0.01.301.655 I sched_reserve:      CUDA0 compute buffer size =   422.80 MiB",
+  "0.01.301.659 I sched_reserve:  CUDA_Host compute buffer size =    71.40 MiB",
+  "0.01.384.139 I llama_kv_cache:      CUDA0 KV buffer size =   216.00 MiB",
+  "0.01.384.259 I llama_memory_recurrent: size =    0.00 MiB (     1 cells,  40 layers,  1 seqs  0 rs_seq), R (f32):    0.00 MiB, S (f32):    0.00 MiB, P (f32):    0.00 MiB",
+  "0.01.387.417 I llama_kv_cache:      CUDA0 KV buffer size =    27.00 MiB",
+  "0.01.393.199 I sched_reserve:      CUDA0 compute buffer size =   201.76 MiB",
+  "0.01.393.202 I sched_reserve:  CUDA_Host compute buffer size =    27.16 MiB",
+  "0.01.779.940 I mtmd_context:      CUDA0 compute buffer size =   287.89 MiB",
+  "0.01.779.941 I mtmd_context:        CPU compute buffer size =    24.93 MiB",
+  "0.01.822.291 I sched_reserve:      CUDA0 compute buffer size =   201.76 MiB",
+  "0.01.822.293 I sched_reserve:  CUDA_Host compute buffer size =    27.16 MiB",
+  "0.05.028.548 I sched_reserve:      CUDA0 compute buffer size =   422.80 MiB",
+  "0.05.028.551 I sched_reserve:  CUDA_Host compute buffer size =    71.42 MiB"
+ ]
+}

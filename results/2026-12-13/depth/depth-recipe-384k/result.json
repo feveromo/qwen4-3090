@@ -1,0 +1,222 @@
+{
+ "profile": "recipe",
+ "model": "~/Models/qwen4-35b-a3b-gsq-graft/iq3s-e6/Qwen4-35B-A3B-GSQ-graft-iq3s-e6-00001-of-00002.gguf",
+ "ctx": 393216,
+ "depths": [
+  0,
+  131072,
+  262144,
+  368640
+ ],
+ "chunks": [
+  2048,
+  8192
+ ],
+ "cmd": [
+  "~/Dev/ai/llama.cpp-builds/qwen4-3090-20261213/build-cuda/bin/llama-server",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8013",
+  "all",
+  "--fit",
+  "off",
+  "--no-context-shift",
+  "--flash-attn",
+  "on",
+  "--batch-size",
+  "512",
+  "--threads",
+  "8",
+  "--threads-batch",
+  "8",
+  "--parallel",
+  "1",
+  "--cache-ram",
+  "0",
+  "--slots",
+  "--metrics",
+  "--jinja",
+  "--reasoning",
+  "on",
+  "--reasoning-effort",
+  "xhigh",
+  "--reasoning-preserve",
+  "--model",
+  "~/Models/qwen4-35b-a3b-gsq-graft/iq3s-e6/Qwen4-35B-A3B-GSQ-graft-iq3s-e6-00001-of-00002.gguf",
+  "--alias",
+  "qwen4-35b-a3b-gsq-e6-cyber",
+  "--ctx-size",
+  "393216",
+  "--cache-type-k",
+  "q8_0",
+  "--cache-type-v",
+  "q8_0",
+  "--ubatch-size",
+  "2048",
+  "--ctx-checkpoints",
+  "8",
+  "--reasoning-budget",
+  "-1",
+  "--temp",
+  "1.0",
+  "--top-p",
+  "0.95",
+  "--top-k",
+  "20",
+  "--min-p",
+  "0.0",
+  "--presence-penalty",
+  "0.0",
+  "--repeat-penalty",
+  "1.0",
+  "--lazy-mode",
+  "on",
+  "--shard",
+  "~/Models/qwen4-35b-a3b-cyber-sergiogmn/ablate/Qwen4-35B-A3B-out-ablate-Cyber-F32.gguf",
+  "--mmproj",
+  "~/Models/qwen4-35b-a3b-unsloth/mmproj-BF16.gguf",
+  "--mmproj-offload-compute",
+  "--batch-size",
+  "2048",
+  "--cache-type-k-idx",
+  "q4_0",
+  "--n-predict",
+  "98304",
+  "--spec-type",
+  "draft-mtp",
+  "--spec-draft-n-max",
+  "2",
+  "--spec-draft-n-ubatch",
+  "512",
+  "--spec-draft-sampling",
+  "probabilistic",
+  "--spec-draft-type-k",
+  "q4_0",
+  "--spec-draft-type-v",
+  "q4_0",
+  "--spec-draft-vocab",
+  "~/Dev/ai/recipes-qwen4-35b-a3b-3090/draft-vocab-generic.txt",
+  "--spec-draft-vocab-n",
+  "16384"
+ ],
+ "build": {
+  "tree": "~/Dev/ai/llama.cpp-builds/qwen4-3090-20261213",
+  "commit": "3cb9d4772",
+  "branch": "runtime",
+  "dirty_files": 0,
+  "binary_mtime": "2026-12-13 02:46:33"
+ },
+ "peak_mib": 22236,
+ "status": "ok",
+ "gpu_s": 130.4,
+ "summary": {
+  "chunk 2048 at 0": 5434,
+  "chunk 8192 at 0": 4731,
+  "fill 10240-131072": 4387,
+  "chunk 2048 at 131072": 1748,
+  "chunk 8192 at 131072": 2288,
+  "fill 141312-262144": 3426,
+  "chunk 2048 at 262144": 3444,
+  "chunk 8192 at 262144": 3699,
+  "fill 272384-368640": 3649,
+  "chunk 2048 at 368640": 3147,
+  "chunk 8192 at 368640": 3491,
+  "decode code at 10240": {
+   "tps": 275.9,
+   "runs": [
+    273.1,
+    278.6
+   ],
+   "acceptance": 0.758,
+   "prompt_n": [
+    72,
+    4
+   ]
+  },
+  "decode prose at 10240": {
+   "tps": 202.8,
+   "runs": [
+    197.2,
+    208.4
+   ],
+   "acceptance": 0.405,
+   "prompt_n": [
+    46,
+    4
+   ]
+  },
+  "decode code at 141312": {
+   "tps": 220.5,
+   "runs": [
+    209.1,
+    231.8
+   ],
+   "acceptance": 0.783,
+   "prompt_n": [
+    72,
+    4
+   ]
+  },
+  "decode prose at 141312": {
+   "tps": 149.2,
+   "runs": [
+    148.0,
+    150.4
+   ],
+   "acceptance": 0.378,
+   "prompt_n": [
+    46,
+    4
+   ]
+  },
+  "decode code at 272384": {
+   "tps": 247.9,
+   "runs": [
+    249.3,
+    246.4
+   ],
+   "acceptance": 0.779,
+   "prompt_n": [
+    72,
+    4
+   ]
+  },
+  "decode prose at 272384": {
+   "tps": 179.4,
+   "runs": [
+    172.9,
+    186.0
+   ],
+   "acceptance": 0.41,
+   "prompt_n": [
+    2094,
+    4
+   ]
+  },
+  "decode code at 378880": {
+   "tps": 228.3,
+   "runs": [
+    214.8,
+    241.9
+   ],
+   "acceptance": 0.708,
+   "prompt_n": [
+    72,
+    4
+   ]
+  },
+  "decode prose at 378880": {
+   "tps": 174.4,
+   "runs": [
+    173.9,
+    174.9
+   ],
+   "acceptance": 0.41,
+   "prompt_n": [
+    2094,
+    4
+   ]
+  }
+ }
+}

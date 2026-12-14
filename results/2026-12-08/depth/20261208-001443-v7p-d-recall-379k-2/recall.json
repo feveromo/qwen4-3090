@@ -1,0 +1,66 @@
+{
+ "target_tokens": 379000,
+ "records": 8893,
+ "oracle": {
+  "amber": "038683",
+  "basalt": "621329",
+  "cobalt": "274318",
+  "dune": "857029",
+  "ember": "316997",
+  "fjord": "567345"
+ },
+ "cold": {
+  "passed": true,
+  "correct": 6,
+  "wall_s": 94.9,
+  "usage": {
+   "completion_tokens": 64,
+   "prompt_tokens": 378130,
+   "total_tokens": 378194,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  },
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 378130,
+   "prompt_ms": 94561.693,
+   "prompt_per_token_ms": 0.250077203607225,
+   "prompt_per_second": 3998.76512363204,
+   "predicted_n": 64,
+   "predicted_ms": 255.802,
+   "predicted_per_token_ms": 4.060349206349207,
+   "predicted_per_second": 246.2842354633662,
+   "draft_n": 46,
+   "draft_n_accepted": 40
+  },
+  "answer": "{\"amber\":\"038683\",\"basalt\":\"621329\",\"cobalt\":\"274318\",\"dune\":\"857029\",\"ember\":\"316997\",\"fjord\":\"567345\"}"
+ },
+ "follow_up": {
+  "passed": true,
+  "correct": 6,
+  "wall_s": 0.5,
+  "usage": {
+   "completion_tokens": 75,
+   "prompt_tokens": 378212,
+   "total_tokens": 378287,
+   "prompt_tokens_details": {
+    "cached_tokens": 378126
+   }
+  },
+  "timings": {
+   "cache_n": 378126,
+   "prompt_n": 86,
+   "prompt_ms": 159.547,
+   "prompt_per_token_ms": 1.8551976744186047,
+   "prompt_per_second": 539.026117695726,
+   "predicted_n": 75,
+   "predicted_ms": 262.967,
+   "predicted_per_token_ms": 3.553608108108108,
+   "predicted_per_second": 281.4041305563056,
+   "draft_n": 52,
+   "draft_n_accepted": 48
+  },
+  "answer": "{\"amber\":\"038683\",\"basalt\":\"621329\",\"cobalt\":\"274318\",\"dune\":\"857029\",\"ember\":\"316997\",\"fjord\":\"567345\"}"
+ }
+}

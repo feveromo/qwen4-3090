@@ -1,0 +1,2 @@
+{"kind": "fill", "depth": 0, "target": 122880, "prompt_n": 122880, "cache_n": 0, "prompt_ms": 26486.641, "prefill_tps": 4639.319874498243, "predicted_n": 1, "decode_tps": 0.0, "draft_n": null, "draft_n_accepted": null, "wall_s": 26.509}
+{"kind": "chunk", "depth": 122880, "start": 122880, "chunk": 2048, "prompt_n": 2048, "cache_n": 122880, "prompt_ms": 529.756, "prefill_tps": 3865.930730373984, "predicted_n": 1, "decode_tps": 0.0, "draft_n": null, "draft_n_accepted": null, "wall_s": 0.554}

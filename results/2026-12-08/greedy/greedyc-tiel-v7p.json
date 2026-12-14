@@ -1,0 +1,129 @@
+{
+ "env": {},
+ "ctx": 32768,
+ "runs": [
+  {
+   "lp": [],
+   "prompt": "Write a Python class LRUCache with get and put in O(1), using an OrderedDict. Include type hints.",
+   "reasoning": "The user wants a Python LRU cache class using OrderedDict with get and put in O(1), with type hints.\n\nLet me write this directly. OrderedDict supports move_to_end and popitem in O(1), so this achieves O(1) operations.\n\nLet me write a clean implementation.",
+   "content": "```python\nfrom collections import OrderedDict\nfrom typing import TypeVar, Generic\n\nT = TypeVar(\"T\")\n\n\nclass LRUCache(Generic[T]):\n    def __init__(self, capacity: int) -> None:\n        if capacity <= 0:\n            raise ValueError(\"capacity must be positive\")\n        self.capacity: int = capacity\n        self.cache: \"OrderedDict[str, T]\" = OrderedDict()\n\n    def get(self, key: str) -> T | None:\n        if key not in self.cache:\n            return None\n        self.cache.move_to_end(key)  # mark as most recently used\n        return self.cache[key]\n\n    def put(self, key: str, value: T) -> None:\n        if key in self.cache:\n            self.cache.move_to_end(key)\n        self.cache[key] = value\n        if len(self.cache) > self.capacity:\n            self.cache.popitem(last=False)  # evict least recently used\n```\n\nNotes:\n- `move_to_end`, `popitem(last=False)`, and dict access are all O(1), so both methods run in O(1).\n- `get` returns `None` for a missing key; if you'd rather raise `KeyError` or return a sentinel, say so and I'll adjust.\n- I typed `key` as `str` for concreteness; change to `Hashable`/`Any` or a second `TypeVar` if keys vary.",
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 252,
+    "prompt_ms": 201.522,
+    "prompt_per_token_ms": 0.7996904761904762,
+    "prompt_per_second": 1250.4838181439247,
+    "predicted_n": 381,
+    "predicted_ms": 1528.918,
+    "predicted_per_token_ms": 4.023468421052631,
+    "predicted_per_second": 248.54177921902945,
+    "draft_n": 210,
+    "draft_n_accepted": 170
+   },
+   "wall": 1.7361490726470947
+  },
+  {
+   "lp": [],
+   "prompt": "Write a C function that reverses a singly linked list in place and a small main() that tests it.",
+   "reasoning": "The user wants a C function that reverses a singly linked list in place, plus a small main() that tests it. Let me write this directly.\n\nI'll provide:\n1. A node struct\n2. The reverse function (iterative, in place)\n3. A main() that builds a list, prints it, reverses it, prints it again\n\nLet me write clean, correct code.",
+   "content": "```c\n#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct Node {\n    int data;\n    struct Node *next;\n} Node;\n\n/* Reverse a singly linked list in place. Returns the new head. */\nNode *reverse_list(Node *head) {\n    Node *prev = NULL;\n    Node *curr = head;\n    while (curr != NULL) {\n        Node *next = curr->next; /* save before overwriting */\n        curr->next = prev;       /* reverse the link */\n        prev = curr;             /* advance prev */\n        curr = next;             /* advance curr */\n    }\n    return prev; /* new head; NULL if list was empty */\n}\n\n/* Helpers for the test */\nstatic void push_front(Node **head, int value) {\n    Node *n = malloc(sizeof(*n));\n    n->data = value;\n    n->next = *head;\n    *head = n;\n}\n\nstatic void print_list(const Node *head) {\n    for (const Node *n = head; n != NULL; n = n->next)\n        printf(\"%d -> \", n->data);\n    printf(\"NULL\\n\");\n}\n\nstatic void free_list(Node *head) {\n    while (head != NULL) {\n        Node *next = head->next;\n        free(head);\n        head = next;\n    }\n}\n\nint main(void) {\n    Node *list = NULL;\n    for (int i = 1; i <= 5; i++)\n        push_front(&list, i); /* builds 5 -> 4 -> 3 -> 2 -> 1 */\n\n    printf(\"original: \");\n    print_list(list);\n\n    list = reverse_list(list);\n\n    printf(\"reversed: \");\n    print_list(list);\n\n    free_list(list);\n    return 0;\n}\n```\n\nNotes:\n- Iterative reversal runs in O(n) time and O(1) extra space; it handles an empty list (returns `NULL`) and a single-node list correctly.\n- `push_front` builds the list in reverse insertion order, so the printed \"original\" is `5 -> 4 -> 3 -> 2 -> 1`; reverse it to `1 -> 2 -> 3 -> 4 -> 5`.\n- The test frees the list afterward to avoid leaks.",
+   "timings": {
+    "cache_n": 218,
+    "prompt_n": 32,
+    "prompt_ms": 65.584,
+    "prompt_per_token_ms": 2.0495,
+    "prompt_per_second": 487.92388387411563,
+    "predicted_n": 614,
+    "predicted_ms": 2363.051,
+    "predicted_per_token_ms": 3.8548955954323,
+    "predicted_per_second": 259.4103978289085,
+    "draft_n": 325,
+    "draft_n_accepted": 289
+   },
+   "wall": 2.430525541305542
+  },
+  {
+   "lp": [],
+   "prompt": "Refactor this JavaScript to async/await:\nfunction load(u, cb){ fetch(u).then(r=>r.json()).then(j=>cb(null,j)).catch(e=>cb(e)); }",
+   "reasoning": "The user wants me to refactor a JavaScript function from callback style to async/await.\n\nThe original:\n```javascript\nfunction load(u, cb){ fetch(u).then(r=>r.json()).then(j=>cb(null,j)).catch(e=>cb(e)); }\n```\n\nThis is a simple refactor. Let me convert it to async/await.\n\nThe function takes a URL `u` and a callback `cb`. It fetches the URL, parses JSON, and calls the callback with either an error or the parsed JSON.\n\nRefactored to async/await:\n```javascript\nasync function load(u, cb) {\n  try {\n    const response = await fetch(u);\n    const json = await response.json();\n    cb(null, json);\n  } catch (e) {\n    cb(e);\n  }\n}\n```\n\nThis preserves the exact same behavior: it calls `cb(null, json)` on success and `cb(e)` on error.\n\nI should keep it lean and direct. No preamble.",
+   "content": "```javascript\nasync function load(u, cb) {\n  try {\n    const response = await fetch(u);\n    const json = await response.json();\n    cb(null, json);\n  } catch (e) {\n    cb(e);\n  }\n}\n```\n\nBehavior is identical: `cb(null, json)` on success, `cb(e)` on failure. The `async` keyword is optional here since the function doesn't return a promise itself \u2014 it still uses the callback. If you'd rather drop the callback entirely and return a promise, say so and I'll convert it fully.",
+   "timings": {
+    "cache_n": 218,
+    "prompt_n": 49,
+    "prompt_ms": 69.469,
+    "prompt_per_token_ms": 1.4177346938775508,
+    "prompt_per_second": 705.3505880320719,
+    "predicted_n": 348,
+    "predicted_ms": 1323.13,
+    "predicted_per_token_ms": 3.813054755043228,
+    "predicted_per_second": 262.25692108863075,
+    "draft_n": 182,
+    "draft_n_accepted": 165
+   },
+   "wall": 1.3945460319519043
+  },
+  {
+   "lp": [],
+   "prompt": "Explain in three paragraphs why the sky is blue, for a curious twelve-year-old.",
+   "reasoning": "The user wants an explanation of why the sky is blue, in three paragraphs, for a curious twelve-year-old. Let me write this directly.\n\nThe science: Rayleigh scattering. Sunlight contains all colors. Blue light has shorter wavelength, scatters more off air molecules. So blue light is scattered across the sky, reaching our eyes from all directions.\n\nLet me write three clear, engaging paragraphs appropriate for a 12-year-old.",
+   "content": "Sunlight looks white, but it's actually made up of every color of the rainbow mixed together. Each color travels as a wave, and the different colors have different wave lengths\u2014red has the longest waves and blue has very short, choppy ones. When sunlight enters the atmosphere, it runs into tiny molecules of air, mostly nitrogen and oxygen. These molecules are much smaller than the waves of light, so they act like little speed bumps for the light.\n\nHere's the key part: the short, choppy blue waves crash against those air molecules and scatter in every direction, while the longer red and yellow waves mostly slip right past. Because the blue light gets bounced around so much, it spreads out across the entire sky instead of traveling straight down. So whenever you look up, blue light is coming at your eyes from all over, no matter where you stand. That scattered blue is what makes the whole sky glow.\n\nThe same scattering explains why sunsets are red and orange. When the sun is low on the horizon, its light has to travel through a lot more atmosphere to reach you. By that point, almost all the blue light has already been scattered away, so only the longer reds and yellows make it straight through to your eyes\u2014painting the sky in those warm colors. So the sky isn't actually blue; it's just doing something even cooler, bouncing the bluest light all around us.",
+   "timings": {
+    "cache_n": 218,
+    "prompt_n": 28,
+    "prompt_ms": 64.506,
+    "prompt_per_token_ms": 2.303785714285714,
+    "prompt_per_second": 434.0681486993458,
+    "predicted_n": 382,
+    "predicted_ms": 1581.776,
+    "predicted_per_token_ms": 4.151643044619423,
+    "predicted_per_second": 240.86849212530726,
+    "draft_n": 218,
+    "draft_n_accepted": 163
+   },
+   "wall": 1.6481530666351318
+  },
+  {
+   "lp": [],
+   "prompt": "Write a short story (about 250 words) about a lighthouse keeper who finds a message in a bottle.",
+   "reasoning": "The user wants a short story of about 250 words about a lighthouse keeper who finds a message in a bottle. Let me write this directly.",
+   "content": "The storm had broken by dawn, leaving the rocks slick and the sky the pale blue of a healing bruise. Elias climbed the spiral stairs as he did every morning, his knees already forecasting the rain to come.\n\nIn the surf line, half-buried in kelp, something glinted. A bottle, green glass clouded with age, cork sealed with black wax. He had kept this light for thirty years and never once found one.\n\nInside, a scrap of paper, so thin it had gone translucent as onion skin. The ink had faded to the color of rust, but the words held.\n\n*I am here still. Do not let the light go out. They are coming. Keep the light burning.*\n\nElias turned the note until the morning sun caught the letters. No name. No date. Only the plea, and the strange certainty in it, as though someone had written it knowing he would read.\n\nHe thought of the years alone, the gales that shook the tower, the nights he'd whispered to the dark. He had always believed he kept the light for the ships. Now he wondered if the light were kept for something else\u2014something waiting in the water.\n\nHe climbed back up and lit the great lamp, though the day was bright. He would leave it burning. He would keep it burning no matter what came.\n\nBelow, the sea was calm, and for the first time in thirty years, Elias did not feel alone.",
+   "timings": {
+    "cache_n": 218,
+    "prompt_n": 35,
+    "prompt_ms": 65.148,
+    "prompt_per_token_ms": 1.8613714285714285,
+    "prompt_per_second": 537.2382882053172,
+    "predicted_n": 337,
+    "predicted_ms": 1538.209,
+    "predicted_per_token_ms": 4.578002976190477,
+    "predicted_per_second": 218.43585624580274,
+    "draft_n": 212,
+    "draft_n_accepted": 124
+   },
+   "wall": 1.6052250862121582
+  },
+  {
+   "lp": [],
+   "prompt": "Summarize the main causes of the French Revolution in a bulleted list with one sentence per bullet.",
+   "reasoning": "The user wants a bulleted list summarizing the main causes of the French Revolution, with one sentence per bullet. This is a straightforward request. Let me provide accurate, well-known historical causes.\n\nLet me think about the main causes of the French Revolution:\n\n1. Financial crisis - France was bankrupt due to war debts (especially the American Revolutionary War), excessive royal spending, and an inefficient tax system.\n\n2. Social inequality / the Three Estates - The feudal system divided society into three estates, with the First Estate (clergy) and Second Estate (nobility) enjoying privileges and tax exemptions while the Third Estate (commoners - bourgeoisie, peasants, urban workers) bore the tax burden.\n\n3. Poor harvests and food shortages - Bad weather and harvest failures in the early 1790s led to bread shortages and soaring food prices, causing hunger and unrest.\n\n4. Enlightenment ideas - Philosophers like Voltaire, Rousseau, and Montesquieu spread ideas about liberty, equality, popular sovereignty, and criticism of absolute monarchy and privilege.\n\n5. Weak leadership of Louis XVI - The king was indecisive and out of touch; his wife Marie Antoinette was seen as extravagant.\n\n6. Ineffective tax system - The tax system was unfair and inefficient, with exemptions for the privileged estates.\n\n7. The Estates-General meeting of 1789 - Called to solve the financial crisis, the Third Estate demanded reform and formed the National Assembly.\n\nLet me write concise one-sentence bullets. I'll aim for the main causes. I should keep it lean but complete.",
+   "content": "- France faced a severe financial crisis, crippled by war debts (including funding the American Revolution), royal extravagance, and an inefficient, poorly collected tax base.\n- The rigid estate system placed the clergy and nobility in privileged, largely tax-exempt positions while the Third Estate\u2014commoners from wealthy bourgeoisie to landless workers\u2014carried the bulk of the tax burden.\n- A series of poor harvests and famine in the late 1780s drove bread prices to crisis levels, spreading hunger and anger among the poor.\n- Enlightenment thinkers popularized ideas of popular sovereignty, equality before the law, and natural rights that undermined the legitimacy of absolute monarchy and privilege.\n- Louis XVI's indecisive leadership and perceived detachment, compounded by Marie Antoinette's reputation for lavish spending, eroded confidence in the crown.\n- The calling of the Estates-General in 1789 to resolve the fiscal emergency triggered a power struggle over voting, leading the Third Estate to form a National Assembly and demand constitutional reform.",
+   "timings": {
+    "cache_n": 218,
+    "prompt_n": 31,
+    "prompt_ms": 63.68,
+    "prompt_per_token_ms": 2.054193548387097,
+    "prompt_per_second": 486.80904522613065,
+    "predicted_n": 543,
+    "predicted_ms": 2307.567,
+    "predicted_per_token_ms": 4.2575036900369,
+    "predicted_per_second": 234.8794206192063,
+    "draft_n": 318,
+    "draft_n_accepted": 225
+   },
+   "wall": 2.373164176940918
+  }
+ ],
+ "drafter": "profile",
+ "profile": "tiel",
+ "peak": 17726
+}

@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "note": "Fixed prompts for tools/speed-bench.py. Changing anything here changes the prompt-set hash, and compare refuses to compare runs with different hashes. Add a new version instead of editing in place.",
+  "decode": {
+    "max_tokens": 768,
+    "items": [
+      {"id": "code-python-module", "category": "code",
+       "prompt": "Write one complete Python module: an LRU cache class, a trie with insert/search/starts_with, and a binary min-heap, each with type hints and docstrings, followed by unittest test cases for all three. Code only."},
+      {"id": "code-c-csv", "category": "code",
+       "prompt": "Write a complete C99 program that reads a CSV file named on the command line, parses quoted fields, and prints the sum, mean and maximum of every numeric column. Include error handling and comments. Code only."},
+      {"id": "code-ts-async", "category": "code",
+       "prompt": "Write a TypeScript module that implements a typed event emitter, a debounce helper, a throttle helper, and a retry function with exponential backoff for promises. Export the types and add JSDoc comments. Code only."},
+      {"id": "prose-story", "category": "prose",
+       "prompt": "Write a 700-word short story about a lighthouse keeper who finds a message in a bottle."},
+      {"id": "prose-explain", "category": "prose",
+       "prompt": "Explain in about 800 words how a refrigerator moves heat from its inside to the room, for a curious adult with no physics background. Write continuous prose with no lists and no headings."},
+      {"id": "prose-incident", "category": "prose",
+       "prompt": "Write an 800-word incident report in plain prose about a database outage caused by a full disk: the timeline, the cause, the impact, and what the team changed afterward. No bullet lists and no headings."}
+    ]
+  },
+  "prefill": {
+    "max_tokens": 64,
+    "items": [
+      {"id": "code-prefill-8k", "category": "code", "corpus": "data/corpus-code.txt",
+       "question": "In two sentences, say what the code above is for."},
+      {"id": "prose-prefill-8k", "category": "prose", "corpus": "data/corpus-prose.txt",
+       "question": "In two sentences, say what the text above is about."}
+    ]
+  }
+}

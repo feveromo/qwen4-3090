@@ -1,0 +1,49 @@
+=== variant nthreads/occ/I = 256 1 128  16:17:31
+entries changed: 20
+BUILD-EXIT 0 (0 s)
+iq3_s m=512 k=2048 896.50
+iq3_s m=2048 k=512 911.66
+iq2_s m=512 k=2048 919.42
+iq2_s m=2048 k=512 948.75
+iq2_xxs m=512 k=2048 871.91
+iq2_xxs m=2048 k=512 891.87
+iq3_xxs m=512 k=2048 895.06
+iq3_xxs m=2048 k=512 914.35
+=== variant nthreads/occ/I = 256 2 128  16:20:36
+entries changed: 20
+BUILD-EXIT 0 (79 s)
+iq3_s m=512 k=2048 3291.40
+iq3_s m=2048 k=512 3377.76
+iq2_s m=512 k=2048 3463.24
+iq2_s m=2048 k=512 3417.91
+iq2_xxs m=512 k=2048 2879.95
+iq2_xxs m=2048 k=512 2987.54
+iq3_xxs m=512 k=2048 2980.54
+iq3_xxs m=2048 k=512 3086.67
+=== variant nthreads/occ/I = 256 2 64  16:24:39
+entries changed: 20
+BUILD-EXIT 0 (78 s)
+iq3_s m=512 k=2048 999.36
+=== variant nthreads/occ/I = 128 2 64  16:26:14
+entries changed: 20
+BUILD-EXIT 0 (78 s)
+iq3_s m=512 k=2048 997.08
+iq3_s m=2048 k=512 955.64
+iq2_s m=512 k=2048 966.41
+iq2_s m=2048 k=512 966.67
+iq2_xxs m=512 k=2048 922.86
+iq2_xxs m=2048 k=512 904.12
+iq3_xxs m=512 k=2048 976.16
+iq3_xxs m=2048 k=512 937.28
+=== variant nthreads/occ/I = 128 4 64  16:30:36
+entries changed: 20
+BUILD-EXIT 0 (77 s)
+iq3_s m=512 k=2048 1043.09
+iq3_s m=2048 k=512 1004.27
+iq2_s m=512 k=2048 994.01
+iq2_s m=2048 k=512 1003.26
+iq2_xxs m=512 k=2048 941.10
+iq2_xxs m=2048 k=512 957.52
+iq3_xxs m=512 k=2048 977.59
+iq3_xxs m=2048 k=512 944.76
+SWEEP-DONE

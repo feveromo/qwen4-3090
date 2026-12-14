@@ -1,0 +1,5 @@
+{"run": 1, "kind": "chunk", "depth": 0, "start": 0, "chunk": 2048, "n_tokens": 2048, "prompt_n": 2048, "cache_n": 0, "prompt_ms": 388.401, "prefill_tps": 5272.900945157196, "wall_s": 0.39}
+{"run": 1, "kind": "chunk", "depth": 0, "start": 2048, "chunk": 8192, "n_tokens": 10240, "prompt_n": 8192, "cache_n": 2048, "prompt_ms": 1589.166, "prefill_tps": 5154.905151507143, "wall_s": 1.592}
+{"run": 1, "kind": "fill", "depth": 10240, "target": 131072, "n_tokens": 131072, "prompt_n": 120832, "cache_n": 10240, "prompt_ms": 26808.451, "prefill_tps": 4507.235423635629, "wall_s": 26.832}
+{"run": 1, "kind": "chunk", "depth": 131072, "start": 131072, "chunk": 2048, "n_tokens": 133120, "prompt_n": 2048, "cache_n": 131072, "prompt_ms": 517.539, "prefill_tps": 3957.189699713452, "wall_s": 0.541}
+{"run": 1, "kind": "chunk", "depth": 131072, "start": 133120, "chunk": 8192, "n_tokens": 141312, "prompt_n": 8192, "cache_n": 133120, "prompt_ms": 1987.22, "prefill_tps": 4122.341763871136, "wall_s": 2.012}

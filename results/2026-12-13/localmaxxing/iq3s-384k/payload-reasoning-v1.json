@@ -1,0 +1,78 @@
+{
+ "hfId": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+ "modelRevision": "5ad37d0645bfce69cab202c1077fad1243e25bed",
+ "hardware": {
+  "hwClass": "DISCRETE_GPU",
+  "gpuName": "RTX 3090",
+  "gpuCount": 1,
+  "vramGb": 24,
+  "cpu": "Ryzen 7 9800X3D",
+  "ramGb": 32,
+  "os": "Ubuntu 26.04"
+ },
+ "engineName": "llama.cpp",
+ "engineVersion": "b12768 + local patches (qwen4-3090-20261213)",
+ "engineCommit": "3cb9d4772",
+ "quantization": "GSQ-RCO IQ3_S",
+ "backend": "cuda",
+ "promptTokens": 320,
+ "outputTokens": 512,
+ "contextLength": 393216,
+ "batchSize": 1,
+ "prefillTokens": 13,
+ "ttftMs": 134.4,
+ "tokSOut": 296.12,
+ "tokSPrefill": 2284.5,
+ "peakVramGb": 20.6,
+ "promptSha256": "9000edaadb16fc77ab78b39917245a03d4d7585c3ba770cb045a47a0e0683445",
+ "promptSample": "[LocalMaxxing cache-bust nonce: a1d1d040621148868962b9f262787419]\nYou are helping a small robotics club plan a weekend build. Work through each part carefully and show your reasoning.\n\n1. The club has 7 members and a budget of 412 dollars. A motor driver costs 18.50, a microcontroller 23.75, and each member wants one of each plus a shared 3D-printer spool at 27.90. After buying everything, they split the remainder evenly on batteries priced at 6.35 each. How many batteries can they buy in total, and how much money is left over?\n\n2. Two members disagree about wheel size. Alice says a larger wheel gives more torque at the ground; Ben says it gives more speed. Explain who is right, what tradeoff is actually involved, and how gear ratio changes the answer.\n\n3. Write a short, plain-English procedure (six to nine steps) for safely testing a new motor circuit for the first time, including what to check before applying power.\n\n4. Finally, propose one creative feature for the robot that would be unusual for a club project, and give two concrete risks with how you would mitigate each.\n\nAnswer all four parts in order with clear headings.",
+ "outputSha256": "82f71eb28a53dfb644422d554cd099bc04c8537a231276ca2addad52515b2134",
+ "outputSample": "# Part 1: Budget Calculation\n\n## Step-by-Step Breakdown\n\n**Individual purchases (each member wants one motor driver + one microcontroller):**\n\n- Motor driver: 7 \u00d7 $18.50 = $129.50\n- Microcontroller: 7 \u00d7 $23.75 = $166.25\n- Shared 3D-printer spool: $27.90\n\n**Total spent so far:**\n$129.50 + $166.25 + $27.90 = **$323.65**\n\n**Remaining budget:**\n$412.00 \u2212 $323.65 = **$88.35**\n\n**Batteries at $6.35 each:**\n$88.35 \u00f7 $6.35 = 13.91\u2026 \u2192 **13 batteries**\n\n**Cost of 13 batteries:**\n13 \u00d7 $6.35 = $82.55\n\n**Money left over:**\n$88.35 \u2212 $82.55 = **$5.80**\n\n### Answer\nThey can buy **13 batteries** in total, with **$5.80 remaining**.\n\n---\n\n# Part 2: Wheel Size \u2014 Torque vs. Speed\n\n## Who Is Right?\n\n**Ben is correct** that a larger wheel gives more *speed* at the ground (for a given motor RPM). **Alice is incorrect** \u2014 a larger wheel actually *reduces* torque at the ground for a given motor torque.\n\n## The Physics\n\nThe force at the ground is:\n\n> Ground force = Motor torque \u00f7 Wheel radius\n\nSo if you keep motor torque constant and increase the wheel radius, the force pushing the robot forward *decreases*. That means less ability to climb hills or accelerate heavy loads \u2014 less effective torque.\n\nHowever, the distance covered per revolution equals the wheel's circumference (2\u03c0r), so a larger wheel covers more ground per motor revolution, giving higher linear speed at the same RPM.\n\n## The Tradeoff\n\n| Larger wheel | Smaller wheel |\n|---|---|\n| Higher top speed | Higher acceleration & climbing ability |\n| Less ground force (torque) | More ground force (torque) |\n| Less torque at ground | More",
+ "engineTimingsRaw": {
+  "usage": {
+   "completion_tokens": 512,
+   "prompt_tokens": 320,
+   "total_tokens": 832,
+   "prompt_tokens_details": {
+    "cached_tokens": 13
+   }
+  },
+  "timings": {
+   "cache_n": 13,
+   "prompt_n": 307,
+   "prompt_ms": 134.382,
+   "prompt_per_token_ms": 0.43772638436482086,
+   "prompt_per_second": 2284.532154604039,
+   "predicted_n": 512,
+   "predicted_ms": 1725.669,
+   "predicted_per_token_ms": 3.3770430528375734,
+   "predicted_per_second": 296.11704214423503,
+   "draft_n": 425,
+   "draft_n_accepted": 298
+  }
+ },
+ "notes": "Files loaded: ISTA's IQ3_S 00001 (SHA-256 equal to this revision's file). The split's 00002, the Engram n-gram table, is Unsloth's IQ4_NL table (unsloth/Qwen4-35B-A3B-GGUF, UD-IQ4_XS 00002): ISTA ships it only as BF16 or Q8_0. Stock weights, no edits. Patched llama.cpp, not upstream master: runtime qwen4-3090-20261213 (build 12768, commit 3cb9d4772) = upstream 418fe97b5 + 166 commits: CUDA kernels for GSQ-RCO tensor types and Qwen4's hyper-connections, router and MTP draft graph, sparse prompt attention, less VRAM at 384K, rejection-sampled drafting on the fused MTP head. Patch, launcher and benches: github.com/feveromo/recipes-qwen4-35b-a3b-3090. Drafter: the file's own MTP head, 2 draft tokens, one fused draft graph with the recipe's generic 16,384-token draft vocabulary, q4_0 draft K/V. Greedy, thinking off (reasoning_effort none, enable_thinking=false), 512 output tokens. Median of 3 runs after one warm-up; each request has a fresh cache-bust nonce, so only the 13 chat-template tokens before it come from the cache (cache_n 13). N-gram copy drafting is off for this test (it learns from earlier outputs, which would inflate repeated runs). 384K context loaded (393216), q8_0 KV, batch and ubatch 2048, q4_0 indexer key cache, draft ubatch 512. Engram table (shard 2) memory-mapped in host RAM via --lazy-mode on. Peak VRAM is the llama-server process (nvidia-smi) at 384K context. RTX 3090 at its stock 350 W limit. 384K is the context this file runs at daily.",
+ "engineFlags": {
+  "commandSnippet": "llama-server --host 127.0.0.1 --port 8013 --n-gpu-layers all --fit off --no-context-shift --flash-attn on --batch-size 512 --threads 8 --threads-batch 8 --parallel 1 --cache-ram 0 --slots --metrics --jinja --reasoning on --reasoning-effort xhigh --reasoning-preserve --model Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf --alias Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002 --ctx-size 393216 --cache-type-k q8_0 --cache-type-v q8_0 --ubatch-size 2048 --ctx-checkpoints 8 --reasoning-budget -1 --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0 --presence-penalty 0.0 --repeat-penalty 1.0 --lazy-mode on --batch-size 2048 --cache-type-k-idx q4_0 --n-predict 98304 --spec-type draft-mtp --spec-draft-n-max 2 --spec-draft-n-ubatch 512 --spec-draft-sampling probabilistic --spec-draft-type-k q4_0 --spec-draft-type-v q4_0 --spec-draft-vocab draft-vocab-generic.txt --spec-draft-vocab-n 16384",
+  "gpuLayers": 99,
+  "kvCacheDtype": "q8_0",
+  "flashAttn": true,
+  "prefillChunkSize": 2048,
+  "numParallel": 1,
+  "concurrency": 1,
+  "specDecoding": true,
+  "specMethod": "MTP",
+  "specNumTokens": 2,
+  "mtpEnabled": true,
+  "mtpDraftLayers": 1,
+  "specDraftTokens": 425,
+  "specAcceptedTokens": 298,
+  "specAcceptanceRate": 0.7012,
+  "temperature": 0,
+  "topP": 0.95,
+  "topK": 1,
+  "minP": 0,
+  "repeatPenalty": 1,
+  "extraFlags": "--fit off\n--no-context-shift\n--batch-size 512\n--threads 8\n--threads-batch 8\n--cache-ram 0\n--jinja\n--reasoning on\n--cache-type-k q8_0\n--cache-type-v q8_0\n--ubatch-size 2048\n--ctx-checkpoints 8\n--presence-penalty 0.0\n--lazy-mode on\n--batch-size 2048\n--cache-type-k-idx q4_0\n--spec-draft-n-ubatch 512\n--spec-draft-type-k q4_0\n--spec-draft-type-v q4_0\n--spec-draft-vocab draft-vocab-generic.txt\n--spec-draft-vocab-n 16384"
+ }
+}
